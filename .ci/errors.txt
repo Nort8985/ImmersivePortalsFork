@@ -1,19 +1,33 @@
-build exit code: 1
+build exit code: 0
 
 ## javac errors (max 500 lines)
-193:/home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:4: error: cannot find symbol
-198:/home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:15: error: cannot find symbol
-203:/home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:16: error: cannot find symbol
-220:  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:4: error: cannot find symbol
-225:  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:15: error: cannot find symbol
-230:  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:16: error: cannot find symbol
 
 ## gradle failure summary
-215:FAILURE: Build failed with an exception.
-217:* What went wrong:
-241:BUILD FAILED in 1m 1s
 
 ## last 60 lines
+duplicate input class com/seibel/distanthorizons/api/enums/rendering/EDhApiTransparency, from /home/runner/.gradle/caches/modules-2/files-2.1/maven.modrinth/distanthorizonsapi/4.1.0/d7bf18c162777b68cbad09e2cb58573d2a76feba/distanthorizonsapi-4.1.0.jar and /home/runner/.gradle/caches/modules-2/files-2.1/maven.modrinth/distanthorizons/3.0.1-b-1.21.11/6f14852e8d7481928ec3ffee2c9386c5f66a61ca/distanthorizons-3.0.1-b-1.21.11.jar
+duplicate input class com/seibel/distanthorizons/api/enums/rendering/EDhApiFogDrawMode, from /home/runner/.gradle/caches/modules-2/files-2.1/maven.modrinth/distanthorizonsapi/4.1.0/d7bf18c162777b68cbad09e2cb58573d2a76feba/distanthorizonsapi-4.1.0.jar and /home/runner/.gradle/caches/modules-2/files-2.1/maven.modrinth/distanthorizons/3.0.1-b-1.21.11/6f14852e8d7481928ec3ffee2c9386c5f66a61ca/distanthorizons-3.0.1-b-1.21.11.jar
+duplicate input class com/seibel/distanthorizons/api/enums/rendering/EDhApiFogFalloff, from /home/runner/.gradle/caches/modules-2/files-2.1/maven.modrinth/distanthorizonsapi/4.1.0/d7bf18c162777b68cbad09e2cb58573d2a76feba/distanthorizonsapi-4.1.0.jar and /home/runner/.gradle/caches/modules-2/files-2.1/maven.modrinth/distanthorizons/3.0.1-b-1.21.11/6f14852e8d7481928ec3ffee2c9386c5f66a61ca/distanthorizons-3.0.1-b-1.21.11.jar
+duplicate input class com/seibel/distanthorizons/api/enums/rendering/EDhApiBlockMaterial, from /home/runner/.gradle/caches/modules-2/files-2.1/maven.modrinth/distanthorizonsapi/4.1.0/d7bf18c162777b68cbad09e2cb58573d2a76feba/distanthorizonsapi-4.1.0.jar and /home/runner/.gradle/caches/modules-2/files-2.1/maven.modrinth/distanthorizons/3.0.1-b-1.21.11/6f14852e8d7481928ec3ffee2c9386c5f66a61ca/distanthorizons-3.0.1-b-1.21.11.jar
+duplicate input class com/seibel/distanthorizons/api/enums/rendering/EDhApiFogColorMode, from /home/runner/.gradle/caches/modules-2/files-2.1/maven.modrinth/distanthorizonsapi/4.1.0/d7bf18c162777b68cbad09e2cb58573d2a76feba/distanthorizonsapi-4.1.0.jar and /home/runner/.gradle/caches/modules-2/files-2.1/maven.modrinth/distanthorizons/3.0.1-b-1.21.11/6f14852e8d7481928ec3ffee2c9386c5f66a61ca/distanthorizons-3.0.1-b-1.21.11.jar
+duplicate input class com/seibel/distanthorizons/api/enums/rendering/EDhApiHeightFogMixMode, from /home/runner/.gradle/caches/modules-2/files-2.1/maven.modrinth/distanthorizonsapi/4.1.0/d7bf18c162777b68cbad09e2cb58573d2a76feba/distanthorizonsapi-4.1.0.jar and /home/runner/.gradle/caches/modules-2/files-2.1/maven.modrinth/distanthorizons/3.0.1-b-1.21.11/6f14852e8d7481928ec3ffee2c9386c5f66a61ca/distanthorizons-3.0.1-b-1.21.11.jar
+duplicate input class com/seibel/distanthorizons/api/enums/rendering/EDhApiRendererMode, from /home/runner/.gradle/caches/modules-2/files-2.1/maven.modrinth/distanthorizonsapi/4.1.0/d7bf18c162777b68cbad09e2cb58573d2a76feba/distanthorizonsapi-4.1.0.jar and /home/runner/.gradle/caches/modules-2/files-2.1/maven.modrinth/distanthorizons/3.0.1-b-1.21.11/6f14852e8d7481928ec3ffee2c9386c5f66a61ca/distanthorizons-3.0.1-b-1.21.11.jar
+duplicate input class com/seibel/distanthorizons/api/enums/rendering/EDhApiRenderPass, from /home/runner/.gradle/caches/modules-2/files-2.1/maven.modrinth/distanthorizonsapi/4.1.0/d7bf18c162777b68cbad09e2cb58573d2a76feba/distanthorizonsapi-4.1.0.jar and /home/runner/.gradle/caches/modules-2/files-2.1/maven.modrinth/distanthorizons/3.0.1-b-1.21.11/6f14852e8d7481928ec3ffee2c9386c5f66a61ca/distanthorizons-3.0.1-b-1.21.11.jar
+Cannot remap lambda$addMainPass$1 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap renderSingleBlock(Lnet/minecraft/world/level/block/state/BlockState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/world/level/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)V because it does not exist in any of the targets [net/minecraft/class_776]
+Cannot remap lambda$init$2 because it does not exist in any of the targets [net/minecraft/class_429]
+Cannot remap push because it does not exist in any of the targets [net/minecraft/class_287]
+Cannot remap lambda$submit$0 because it does not exist in any of the targets [net/minecraft/class_840]
+Cannot remap lambda$tick$1 because it does not exist in any of the targets [net/minecraft/class_4897]
+Cannot remap lambda$addMainPass$1 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addParticlesPass$2 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addParticlesPass$2 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addSkyPass$8 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addSkyPass$8 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addCloudsPass$3 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addCloudsPass$3 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addMainPass$1 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addWeatherPass$4 because it does not exist in any of the targets [net/minecraft/class_761]
 Cannot remap lambda$addWeatherPass$4 because it does not exist in any of the targets [net/minecraft/class_761]
 Cannot remap lambda$addWeatherPass$4 because it does not exist in any of the targets [net/minecraft/class_761]
 Cannot remap lambda$addMainPass$1 because it does not exist in any of the targets [net/minecraft/class_761]
@@ -24,53 +38,30 @@ Cannot remap lambda$addMainPass$1 because it does not exist in any of the target
 Cannot remap lambda$addSkyPass$8 because it does not exist in any of the targets [net/minecraft/class_761]
 
 > Task :compileJava
-/home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:4: error: cannot find symbol
-import net.minecraft.resources.ResourceLocation;
-                              ^
-  symbol:   class ResourceLocation
-  location: package net.minecraft.resources
-/home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:15: error: cannot find symbol
-    public static ResourceLocation id(String path) {
-                  ^
-  symbol:   class ResourceLocation
-  location: class ImmersivePortalsCompact
-/home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:16: error: cannot find symbol
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
-               ^
-  symbol:   variable ResourceLocation
-  location: class ImmersivePortalsCompact
-3 errors
-
-> Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle-1796951000898.json
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :processIncludeJars
+> Task :sourcesJar
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :validateAccessWidener
+> Task :check
+> Task :remapSourcesJar
+> Task :remapJar
+> Task :assemble
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle-1796951149643.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/build/reports/problems/problems-report.html
 
-FAILURE: Build failed with an exception.
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
-* What went wrong:
-Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
-> Compilation failed; see the compiler output below.
-  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:4: error: cannot find symbol
-  import net.minecraft.resources.ResourceLocation;
-                                ^
-    symbol:   class ResourceLocation
-    location: package net.minecraft.resources
-  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:15: error: cannot find symbol
-      public static ResourceLocation id(String path) {
-                    ^
-    symbol:   class ResourceLocation
-    location: class ImmersivePortalsCompact
-  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:16: error: cannot find symbol
-          return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
-                 ^
-    symbol:   variable ResourceLocation
-    location: class ImmersivePortalsCompact
-  3 errors
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
 
-* Try:
-> Check your code and dependencies to fix the compilation error(s)
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 1m 1s
-1 actionable task: 1 executed
+BUILD SUCCESSFUL in 1m 10s
+8 actionable tasks: 8 executed

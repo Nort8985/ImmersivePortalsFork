@@ -190,53 +190,30 @@ Cannot remap lambda$addMainPass$1 because it does not exist in any of the target
 Cannot remap lambda$addSkyPass$8 because it does not exist in any of the targets [net/minecraft/class_761]
 
 > Task :compileJava
-/home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:4: error: cannot find symbol
-import net.minecraft.resources.ResourceLocation;
-                              ^
-  symbol:   class ResourceLocation
-  location: package net.minecraft.resources
-/home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:15: error: cannot find symbol
-    public static ResourceLocation id(String path) {
-                  ^
-  symbol:   class ResourceLocation
-  location: class ImmersivePortalsCompact
-/home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:16: error: cannot find symbol
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
-               ^
-  symbol:   variable ResourceLocation
-  location: class ImmersivePortalsCompact
-3 errors
-
-> Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle-1796951000898.json
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :processIncludeJars
+> Task :sourcesJar
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :validateAccessWidener
+> Task :check
+> Task :remapSourcesJar
+> Task :remapJar
+> Task :assemble
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle-1796951149643.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/build/reports/problems/problems-report.html
 
-FAILURE: Build failed with an exception.
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
-* What went wrong:
-Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
-> Compilation failed; see the compiler output below.
-  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:4: error: cannot find symbol
-  import net.minecraft.resources.ResourceLocation;
-                                ^
-    symbol:   class ResourceLocation
-    location: package net.minecraft.resources
-  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:15: error: cannot find symbol
-      public static ResourceLocation id(String path) {
-                    ^
-    symbol:   class ResourceLocation
-    location: class ImmersivePortalsCompact
-  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:16: error: cannot find symbol
-          return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
-                 ^
-    symbol:   variable ResourceLocation
-    location: class ImmersivePortalsCompact
-  3 errors
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
 
-* Try:
-> Check your code and dependencies to fix the compilation error(s)
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 1m 1s
-1 actionable task: 1 executed
+BUILD SUCCESSFUL in 1m 10s
+8 actionable tasks: 8 executed
