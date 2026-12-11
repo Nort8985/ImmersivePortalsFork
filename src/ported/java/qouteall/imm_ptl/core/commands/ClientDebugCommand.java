@@ -850,7 +850,7 @@ public class ClientDebugCommand {
     
     public static class TestRemoteCallable {
         public static void serverToClient(
-            String str, int integer, double doubleNum, ResourceLocation identifier,
+            String str, int integer, double doubleNum, Identifier identifier,
             ResourceKey<Level> dimension, ResourceKey<Biome> biomeKey,
             BlockPos blockPos, Vec3 vec3d
         ) {

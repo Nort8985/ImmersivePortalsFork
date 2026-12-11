@@ -18,7 +18,7 @@ import qouteall.imm_ptl.core.portal.custom_portal_gen.CustomPortalGenManager;
 public class MixinServerPlayerEntity_MA {
     @Inject(method = "changeDimension", at = @At("HEAD"))
     private void onChangeDimensionByVanilla(
-        DimensionTransition dimensionTransition, CallbackInfoReturnable<Entity> cir
+        TeleportTransition dimensionTransition, CallbackInfoReturnable<Entity> cir
     ) {
         ServerPlayer this_ = (ServerPlayer) (Object) this;
         onBeforeDimensionTravel(this_);

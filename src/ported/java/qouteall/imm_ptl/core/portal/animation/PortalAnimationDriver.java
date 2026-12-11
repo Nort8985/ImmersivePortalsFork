@@ -13,10 +13,10 @@ import java.util.Map;
 import java.util.function.Function;
 
 public interface PortalAnimationDriver {
-    static final Map<ResourceLocation, Function<CompoundTag, PortalAnimationDriver>> deserializerRegistry =
+    static final Map<Identifier, Function<CompoundTag, PortalAnimationDriver>> deserializerRegistry =
         new HashMap<>();
     
-    public static void registerDeserializer(ResourceLocation key, Function<CompoundTag, PortalAnimationDriver> deserializer) {
+    public static void registerDeserializer(Identifier key, Function<CompoundTag, PortalAnimationDriver> deserializer) {
         PortalAnimationDriver.deserializerRegistry.put(
             key,
             deserializer

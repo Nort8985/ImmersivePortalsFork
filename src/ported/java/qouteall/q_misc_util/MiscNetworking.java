@@ -59,7 +59,7 @@ public class MiscNetworking {
                 ResourceKey<Level> dimId = world.dimension();
                 
                 DimensionType dimType = world.dimensionType();
-                ResourceLocation dimTypeId = dimensionTypes.getKey(dimType);
+                Identifier dimTypeId = dimensionTypes.getKey(dimType);
                 
                 if (dimTypeId == null) {
                     LOGGER.error("Cannot find dimension type for {}", dimId.location());

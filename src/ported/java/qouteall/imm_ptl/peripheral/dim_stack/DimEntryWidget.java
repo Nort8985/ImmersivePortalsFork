@@ -35,7 +35,7 @@ public class DimEntryWidget extends ContainerObjectSelectionList.Entry<DimEntryW
     public final DimListWidget parent;
     private final Consumer<DimEntryWidget> selectCallback;
     @Nullable
-    private final ResourceLocation dimIconPath;
+    private final Identifier dimIconPath;
     private final Component dimensionName;
     
     // if null, it's in select dimension screen

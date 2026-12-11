@@ -13,7 +13,7 @@ public class LoadingIndicatorRenderer extends EntityRenderer<LoadingIndicatorEnt
     }
     
     @Override
-    public ResourceLocation getTextureLocation(LoadingIndicatorEntity var1) {
+    public Identifier getTextureLocation(LoadingIndicatorEntity var1) {
         return null;
     }
     

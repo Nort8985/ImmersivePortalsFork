@@ -23,8 +23,8 @@ public class ScaleUtils {
     /**
      * It's the id of attribute modifier of scale.
      */
-    public static final ResourceLocation IPORTAL_SCALING =
-        ResourceLocation.fromNamespaceAndPath("iportal", "scaling");
+    public static final Identifier IPORTAL_SCALING =
+        Identifier.fromNamespaceAndPath("iportal", "scaling");
     
     @Environment(EnvType.CLIENT)
     public static void onClientPlayerTeleported(Portal portal) {

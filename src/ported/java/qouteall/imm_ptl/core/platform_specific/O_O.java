@@ -199,7 +199,7 @@ public class O_O {
     }
     
     @Nullable
-    public static ResourceLocation getModIconLocation(String modid) {
+    public static Identifier getModIconLocation(String modid) {
         String path = FabricLoader.getInstance().getModContainer(modid)
             .flatMap(c -> c.getMetadata().getIconPath(512))
             .orElse(null);

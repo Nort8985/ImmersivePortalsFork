@@ -52,7 +52,7 @@ public class IPortalInitialScreen extends Screen {
         
         iconWidget = ImageWidget.texture(
             30, 30,
-            ResourceLocation.fromNamespaceAndPath("immersive_portals", "icon.png"),
+            Identifier.fromNamespaceAndPath("immersive_portals", "icon.png"),
             30, 30
         );
         

@@ -49,7 +49,7 @@ public class PortalEntityRenderer extends EntityRenderer<Portal> {
     }
     
     @Override
-    public ResourceLocation getTextureLocation(Portal portal) {
+    public Identifier getTextureLocation(Portal portal) {
 //        if (portal instanceof BreakablePortalEntity) {
 //            if (((BreakablePortalEntity) portal).overlayBlockState != null) {
 //                return SpriteAtlasTexture.BLOCK_ATLAS_TEXTURE;

@@ -501,7 +501,7 @@ public class Helper {
         return x1 * y2 - x2 * y1;
     }
     
-    public static ResourceKey<Level> dimIdToKey(ResourceLocation identifier) {
+    public static ResourceKey<Level> dimIdToKey(Identifier identifier) {
         return ResourceKey.create(Registries.DIMENSION, identifier);
     }
     

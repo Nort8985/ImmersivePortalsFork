@@ -18,13 +18,13 @@ public abstract class MixinSodiumShaderLoader {
         method = "loadShader",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/caffeinemc/mods/sodium/client/gl/shader/ShaderLoader;getShaderSource(Lnet/minecraft/resources/ResourceLocation;)Ljava/lang/String;",
+            target = "Lnet/caffeinemc/mods/sodium/client/gl/shader/ShaderLoader;getShaderSource(Lnet/minecraft/resources/Identifier;)Ljava/lang/String;",
             remap = true
         ),
         remap = false
     )
     private static String wrapGetShaderSource(
-        ResourceLocation name,
+        Identifier name,
         Operation<String> operation,
         @Local(argsOnly = true) ShaderType shaderType
     ) {

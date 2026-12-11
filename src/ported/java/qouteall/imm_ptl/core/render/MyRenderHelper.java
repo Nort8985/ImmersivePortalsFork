@@ -110,8 +110,8 @@ public class MyRenderHelper {
     private static ResourceProvider getResourceFactory(ResourceProvider resourceManager) {
         ResourceProvider resourceFactory = new ResourceProvider() {
             @Override
-            public Optional<Resource> getResource(ResourceLocation resourceLocation) {
-                ResourceLocation corrected = McHelper.newResourceLocation(
+            public Optional<Resource> getResource(Identifier resourceLocation) {
+                Identifier corrected = McHelper.newResourceLocation(
                     "immersive_portals", resourceLocation.getPath());
                 return resourceManager.getResource(corrected);
             }

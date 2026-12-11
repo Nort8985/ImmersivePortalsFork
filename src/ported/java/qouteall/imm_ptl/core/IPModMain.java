@@ -152,14 +152,14 @@ public class IPModMain {
         ipConfig.onConfigChanged();
     }
     
-    public static void registerBlocks(BiConsumer<ResourceLocation, PortalPlaceholderBlock> regFunc) {
+    public static void registerBlocks(BiConsumer<Identifier, PortalPlaceholderBlock> regFunc) {
         regFunc.accept(
             McHelper.newResourceLocation("immersive_portals", "nether_portal_block"),
             PortalPlaceholderBlock.instance
         );
     }
     
-    public static void registerEntityTypes(BiConsumer<ResourceLocation, EntityType<?>> regFunc) {
+    public static void registerEntityTypes(BiConsumer<Identifier, EntityType<?>> regFunc) {
         
         regFunc.accept(
             McHelper.newResourceLocation("immersive_portals", "portal"),

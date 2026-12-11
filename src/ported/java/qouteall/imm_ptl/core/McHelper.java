@@ -86,12 +86,12 @@ public class McHelper {
     
     public static final Placeholder placeholder = new Placeholder();
     
-    public static ResourceLocation newResourceLocation(String a, String b) {
-        return ResourceLocation.fromNamespaceAndPath(a, b);
+    public static Identifier newResourceLocation(String a, String b) {
+        return Identifier.fromNamespaceAndPath(a, b);
     }
     
-    public static ResourceLocation newResourceLocation(String a) {
-        return ResourceLocation.parse(a);
+    public static Identifier newResourceLocation(String a) {
+        return Identifier.parse(a);
     }
     
     @Deprecated
@@ -740,7 +740,7 @@ public class McHelper {
     }
     
     
-    public static ResourceLocation dimensionTypeId(ResourceKey<Level> dimType) {
+    public static Identifier dimensionTypeId(ResourceKey<Level> dimType) {
         return dimType.location();
     }
     
@@ -893,7 +893,7 @@ public class McHelper {
         );
     }
     
-    public static String readTextResource(ResourceLocation identifier) {
+    public static String readTextResource(Identifier identifier) {
         String result = null;
         try {
             InputStream inputStream =

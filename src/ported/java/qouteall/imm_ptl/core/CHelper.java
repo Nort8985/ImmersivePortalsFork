@@ -153,10 +153,10 @@ public class CHelper {
      * If still missing, return null.
      */
     @Nullable
-    public static ResourceLocation getDimensionIconPath(ResourceKey<Level> dimension) {
-        ResourceLocation dimensionId = dimension.location();
+    public static Identifier getDimensionIconPath(ResourceKey<Level> dimension) {
+        Identifier dimensionId = dimension.location();
         
-        ResourceLocation dimIconPath = ResourceLocation.fromNamespaceAndPath(
+        Identifier dimIconPath = Identifier.fromNamespaceAndPath(
             dimensionId.getNamespace(),
             "textures/dimension/" + dimensionId.getPath() + ".png"
         );
@@ -166,13 +166,13 @@ public class CHelper {
         if (resource.isEmpty()) {
             LOGGER.info("Cannot load texture {}", dimIconPath);
             
-            ResourceLocation modIconLocation = O_O.getModIconLocation(dimensionId.getNamespace());
+            Identifier modIconLocation = O_O.getModIconLocation(dimensionId.getNamespace());
             
             if (modIconLocation == null) {
                 return null;
             }
             
-            ResourceLocation modIconPath = McHelper.newResourceLocation(
+            Identifier modIconPath = McHelper.newResourceLocation(
                 modIconLocation.getNamespace(),
                 modIconLocation.getPath()
             );

@@ -51,7 +51,7 @@ public class DimensionStackAPI {
      * 1.
      * When initializing a server and is initializing dimension stack, this event will fire.
      * In this case, the `dimStackInfo` parameter will not be null.
-     * It will fire inside {@link DimensionAPI#SERVER_DIMENSIONS_LOAD_EVENT} so you can add dimensions via {@link DimensionAPI#addDimension(MinecraftServer, ResourceLocation, LevelStem)} at this time.
+     * It will fire inside {@link DimensionAPI#SERVER_DIMENSIONS_LOAD_EVENT} so you can add dimensions via {@link DimensionAPI#addDimension(MinecraftServer, Identifier, LevelStem)} at this time.
      *
      * 2.
      * After using `/portal dimension_stack` command, this event will also fire,

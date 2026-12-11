@@ -61,6 +61,15 @@ jobs:
           echo "$?" > /tmp/build.exit
           tail -n 5 /tmp/build.log
 
+      - name: Upload jar
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: immersive-portals-compact-${{ github.sha }}
+          path: build/libs/*.jar
+          if-no-files-found: warn
+
       - name: Compile ported upstream tree (informational)
         continue-on-error: true
         run: |

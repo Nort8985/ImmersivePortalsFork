@@ -73,7 +73,7 @@ public class ImplRemoteProcedureCall {
     
     static {
         serializerMap = ImmutableMap.<Class, BiConsumer<RegistryFriendlyByteBuf, Object>>builder()
-            .put(ResourceLocation.class, (buf, o) -> buf.writeIdentifier(((ResourceLocation) o)))
+            .put(Identifier.class, (buf, o) -> buf.writeIdentifier(((Identifier) o)))
             .put(ResourceKey.class, (buf, o) -> buf.writeIdentifier(((ResourceKey) o).location()))
             .put(BlockPos.class, (buf, o) -> buf.writeBlockPos(((BlockPos) o)))
             .put(Vec3.class, (buf, o) -> {
@@ -102,7 +102,7 @@ public class ImplRemoteProcedureCall {
             .build();
         
         deserializerMap = ImmutableMap.<Type, Function<RegistryFriendlyByteBuf, Object>>builder()
-            .put(ResourceLocation.class, FriendlyByteBuf::readIdentifier)
+            .put(Identifier.class, FriendlyByteBuf::readIdentifier)
             .put(
                 new TypeToken<ResourceKey<Level>>() {}.getType(),
                 buf -> ResourceKey.create(
