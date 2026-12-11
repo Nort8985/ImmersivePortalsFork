@@ -1,0 +1,76 @@
+build exit code: 1
+
+## javac errors (max 500 lines)
+193:/home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:4: error: cannot find symbol
+198:/home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:15: error: cannot find symbol
+203:/home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:16: error: cannot find symbol
+220:  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:4: error: cannot find symbol
+225:  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:15: error: cannot find symbol
+230:  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:16: error: cannot find symbol
+
+## gradle failure summary
+215:FAILURE: Build failed with an exception.
+217:* What went wrong:
+241:BUILD FAILED in 53s
+
+## last 60 lines
+Cannot remap lambda$addWeatherPass$4 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addWeatherPass$4 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addMainPass$1 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap sodium$setActive(Z)V because it does not exist in any of the targets [net/minecraft/class_7764]
+Cannot remap lambda$reload$3 because it does not exist in any of the targets [net/minecraft/class_1060]
+Cannot remap iterateVisibleBlockEntities because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addMainPass$1 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addSkyPass$8 because it does not exist in any of the targets [net/minecraft/class_761]
+
+> Task :compileJava
+/home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:4: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+/home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:15: error: cannot find symbol
+    public static ResourceLocation id(String path) {
+                  ^
+  symbol:   class ResourceLocation
+  location: class ImmersivePortalsCompact
+/home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:16: error: cannot find symbol
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+               ^
+  symbol:   variable ResourceLocation
+  location: class ImmersivePortalsCompact
+3 errors
+
+> Task :compileJava FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle-1796950879083.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:4: error: cannot find symbol
+  import net.minecraft.resources.ResourceLocation;
+                                ^
+    symbol:   class ResourceLocation
+    location: package net.minecraft.resources
+  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:15: error: cannot find symbol
+      public static ResourceLocation id(String path) {
+                    ^
+    symbol:   class ResourceLocation
+    location: class ImmersivePortalsCompact
+  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/main/java/com/nort8985/imm_ptl_port/ImmersivePortalsCompact.java:16: error: cannot find symbol
+          return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+                 ^
+    symbol:   variable ResourceLocation
+    location: class ImmersivePortalsCompact
+  3 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 53s
+1 actionable task: 1 executed
