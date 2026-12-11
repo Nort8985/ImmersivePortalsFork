@@ -26,6 +26,23 @@ jobs:
         with:
           gradle-version: '9.5.1'
 
+      - name: Dump mappings (1.21.1 + 1.21.11)
+        run: |
+          set +e
+          mkdir -p .ci/mappings
+          if [ -f .ci/mappings/mojmap-1.21.11.txt.gz ]; then echo "mappings already present"; exit 0; fi
+          MANIFEST=$(curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json)
+          for V in 1.21.1 1.21.11; do
+            VURL=$(echo "$MANIFEST" | jq -r --arg v "$V" '.versions[] | select(.id==$v) | .url')
+            MURL=$(curl -s "$VURL" | jq -r '.downloads.client_mappings.url')
+            curl -s "$MURL" | gzip -9 > .ci/mappings/mojmap-$V.txt.gz
+            curl -s "https://maven.fabricmc.net/net/fabricmc/intermediary/$V/intermediary-$V-v2.jar" -o /tmp/inter-$V.jar
+            unzip -o -q /tmp/inter-$V.jar -d /tmp/inter-$V
+            gzip -9 -c /tmp/inter-$V/mappings/mappings.tiny > .ci/mappings/intermediary-$V.tiny.gz
+            ls -l .ci/mappings
+          done
+          zcat .ci/mappings/mojmap-1.21.11.txt.gz | grep -E 'ResourceLocation|Identifier' | head -5
+
       - name: Resolved versions
         run: |
           mkdir -p .ci
@@ -62,7 +79,7 @@ jobs:
           } > .ci/errors.txt
           git config user.name 'ci-bot'
           git config user.email 'ci-bot@users.noreply.github.com'
-          git add -f .ci/info.txt .ci/errors.txt .ci/build.log
+          git add -f .ci/info.txt .ci/errors.txt .ci/build.log .ci/mappings
           git commit -m "ci: build digest (exit $EXIT) [skip ci]" || exit 0
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
           git push origin "HEAD:${GITHUB_REF_NAME}" || true
