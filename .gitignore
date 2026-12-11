@@ -4,3 +4,5 @@ run/
 out/
 .idea/
 *.iml
+.ci/build.log
+.ci/port-full.log

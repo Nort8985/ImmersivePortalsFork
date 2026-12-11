@@ -26,6 +26,19 @@ jobs:
         with:
           gradle-version: '9.5.1'
 
+      - name: Ensure gradle wrapper
+        run: |
+          set +e
+          if [ ! -f gradlew ]; then
+            gradle wrapper --gradle-version 9.5.1 --distribution-type bin && chmod +x gradlew
+            git config user.name 'ci-bot'
+            git config user.email 'ci-bot@users.noreply.github.com'
+            git add gradlew gradlew.bat gradle/wrapper || true
+            git commit -m "ci: add gradle wrapper 9.5.1 [skip ci]" || true
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}" || true
+          fi
+
       - name: Dump mappings (1.21.1 + 1.21.11)
         run: |
           set +e
@@ -83,8 +96,7 @@ jobs:
         run: |
           set +e
           mkdir -p .ci
-          cp /tmp/build.log .ci/build.log 2>/dev/null
-          EXIT=$(cat /tmp/build.exit 2>/dev/null || echo 99)
+                    EXIT=$(cat /tmp/build.exit 2>/dev/null || echo 99)
           PEXIT=$(cat /tmp/port.exit 2>/dev/null || echo 99)
           {
             echo "build exit code: $EXIT"
@@ -117,7 +129,7 @@ jobs:
           cp /tmp/port.log .ci/port-full.log 2>/dev/null
           git config user.name 'ci-bot'
           git config user.email 'ci-bot@users.noreply.github.com'
-          git add -f .ci/modrinth.txt .ci/info.txt .ci/errors.txt .ci/build.log .ci/ported-errors.txt .ci/mappings
+          git add -f .ci/modrinth.txt .ci/info.txt .ci/errors.txt .ci/ported-errors.txt .ci/mappings
           git reset -q .ci/port-full.log 2>/dev/null
           git commit -m "ci: build digest (jar exit $EXIT, port exit $PEXIT) [skip ci]" || exit 0
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
