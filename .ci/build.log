@@ -208,7 +208,7 @@ import net.minecraft.resources.ResourceLocation;
 3 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle-1796950879083.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle-1796951000898.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/build/reports/problems/problems-report.html
 
@@ -238,5 +238,5 @@ Execution failed for task ':compileJava' (registered by plugin class 'org.gradle
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 
-BUILD FAILED in 53s
+BUILD FAILED in 1m 1s
 1 actionable task: 1 executed
