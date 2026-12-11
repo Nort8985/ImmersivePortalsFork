@@ -1,0 +1,44 @@
+## mod load / mixin / world lines
+44:[01:38:18] [ForkJoinPool-1-worker-4/WARN]: Mod imm_ptl_compact uses the version ${version} which isn't compatible with Loader's extended semantic version format (Could not parse version number component '${version}'!), SemVer is recommended for reliably evaluating dependencies and prioritizing newer version
+85:	- imm_ptl_compact 7.0.0-1.21.11-alpha.1
+89:[01:38:19] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+90:[01:38:24] [main/INFO]: Immersive Portals Compact (Fabric 1.21.11) common init
+91:[01:38:24] [main/ERROR]: Failed to load properties from file: server.properties
+92:java.nio.file.NoSuchFileException: server.properties
+93:	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92)
+94:	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+95:	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+119:[01:38:26] [Server thread/INFO]: Preparing level "world"
+124:[01:38:30] [Server thread/INFO]: Done (4.225s)! For help, type "help"
+
+## tail
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:261)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432)
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:420)
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160)
+	at knot//net.minecraft.class_3808.method_16727(class_3808.java:62)
+	at knot//net.minecraft.class_3806.method_16714(class_3806.java:154)
+	at knot//net.minecraft.class_3807.<init>(class_3807.java:12)
+	at knot//net.minecraft.server.Main.main(Main.java:115)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotServer.main(KnotServer.java:23)
+	at net.fabricmc.loader.impl.launch.server.FabricServerLauncher.main(FabricServerLauncher.java:69)
+[01:38:24] [main/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[01:38:25] [main/INFO]: No existing world data, creating new world
+[01:38:26] [main/INFO]: Loaded 1470 recipes
+[01:38:26] [main/INFO]: Loaded 1584 advancements
+[01:38:26] [main/INFO]: Applied 0 biome modifications to 0 of 65 new biomes in 1.303 ms
+[01:38:26] [Server thread/INFO]: Starting minecraft server version 1.21.11
+[01:38:26] [Server thread/INFO]: Loading properties
+[01:38:26] [Server thread/INFO]: Default game type: SURVIVAL
+[01:38:26] [Server thread/INFO]: Generating keypair
+[01:38:26] [Server thread/INFO]: Starting Minecraft server on *:25565
+[01:38:26] [Server thread/INFO]: Preparing level "world"
+[01:38:26] [Server thread/INFO]: Selecting global world spawn...
+[01:38:30] [Server thread/INFO]: Loading 0 persistent chunks...
+[01:38:30] [Server thread/INFO]: Preparing spawn area: 100%
+[01:38:30] [Server thread/INFO]: Time elapsed: 3961 ms
+[01:38:30] [Server thread/INFO]: Done (4.225s)! For help, type "help"
+[01:39:30] [Server thread/INFO]: Server empty for 60 seconds, pausing
