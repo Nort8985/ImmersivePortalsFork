@@ -1432,7 +1432,7 @@ src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 
-BUILD FAILED in 12s
+BUILD FAILED in 15s
 1 actionable task: 1 executed
 
 ## error message histogram
