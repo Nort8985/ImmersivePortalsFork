@@ -1,0 +1,43 @@
+## mod load / mixin / world lines
+84:	- imm_ptl_compact 7.0.0-1.21.11-alpha.1
+88:[01:43:27] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+89:[01:43:34] [main/INFO]: Immersive Portals Compact (Fabric 1.21.11) common init
+90:[01:43:34] [main/ERROR]: Failed to load properties from file: server.properties
+91:java.nio.file.NoSuchFileException: server.properties
+92:	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92)
+93:	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+94:	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+118:[01:43:36] [Server thread/INFO]: Preparing level "world"
+123:[01:43:41] [Server thread/INFO]: Done (5.224s)! For help, type "help"
+
+## tail
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:261)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432)
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:420)
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160)
+	at knot//net.minecraft.class_3808.method_16727(class_3808.java:62)
+	at knot//net.minecraft.class_3806.method_16714(class_3806.java:154)
+	at knot//net.minecraft.class_3807.<init>(class_3807.java:12)
+	at knot//net.minecraft.server.Main.main(Main.java:115)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotServer.main(KnotServer.java:23)
+	at net.fabricmc.loader.impl.launch.server.FabricServerLauncher.main(FabricServerLauncher.java:69)
+[01:43:34] [main/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[01:43:35] [main/INFO]: No existing world data, creating new world
+[01:43:36] [main/INFO]: Loaded 1470 recipes
+[01:43:36] [main/INFO]: Loaded 1584 advancements
+[01:43:36] [main/INFO]: Applied 0 biome modifications to 0 of 65 new biomes in 1.403 ms
+[01:43:36] [Server thread/INFO]: Starting minecraft server version 1.21.11
+[01:43:36] [Server thread/INFO]: Loading properties
+[01:43:36] [Server thread/INFO]: Default game type: SURVIVAL
+[01:43:36] [Server thread/INFO]: Generating keypair
+[01:43:36] [Server thread/INFO]: Starting Minecraft server on *:25565
+[01:43:36] [Server thread/INFO]: Preparing level "world"
+[01:43:36] [Server thread/INFO]: Selecting global world spawn...
+[01:43:41] [Server thread/INFO]: Loading 0 persistent chunks...
+[01:43:41] [Server thread/INFO]: Preparing spawn area: 100%
+[01:43:41] [Server thread/INFO]: Time elapsed: 4920 ms
+[01:43:41] [Server thread/INFO]: Done (5.224s)! For help, type "help"
+[01:44:41] [Server thread/INFO]: Server empty for 60 seconds, pausing

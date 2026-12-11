@@ -1,0 +1,5 @@
+{
+  "net.minecraft.nbt.CompoundTag": {"getAllKeys": "keySet"},
+  "net.minecraft.network.FriendlyByteBuf": {"writeResourceLocation": "writeIdentifier", "readResourceLocation": "readIdentifier"},
+  "net.minecraft.core.RegistryAccess": {"registryOrThrow": "lookupOrThrow"}
+}

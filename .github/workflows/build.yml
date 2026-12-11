@@ -1,0 +1,159 @@
+name: build
+on:
+  push:
+    branches: ['**']
+    paths-ignore: ['.ci/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.5.1'
+
+      - name: Ensure gradle wrapper
+        run: |
+          set +e
+          if [ ! -f gradlew ]; then
+            gradle wrapper --gradle-version 9.5.1 --distribution-type bin && chmod +x gradlew
+            git config user.name 'ci-bot'
+            git config user.email 'ci-bot@users.noreply.github.com'
+            git add gradlew gradlew.bat gradle/wrapper || true
+            git commit -m "ci: add gradle wrapper 9.5.1 [skip ci]" || true
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}" || true
+          fi
+
+      - name: Dump mappings (1.21.1 + 1.21.11)
+        run: |
+          set +e
+          mkdir -p .ci/mappings
+          if [ -f .ci/mappings/mojmap-1.21.11.txt.gz ]; then echo "mappings already present"; exit 0; fi
+          MANIFEST=$(curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json)
+          for V in 1.21.1 1.21.11; do
+            VURL=$(echo "$MANIFEST" | jq -r --arg v "$V" '.versions[] | select(.id==$v) | .url')
+            MURL=$(curl -s "$VURL" | jq -r '.downloads.client_mappings.url')
+            curl -s "$MURL" | gzip -9 > .ci/mappings/mojmap-$V.txt.gz
+            curl -s "https://maven.fabricmc.net/net/fabricmc/intermediary/$V/intermediary-$V-v2.jar" -o /tmp/inter-$V.jar
+            unzip -o -q /tmp/inter-$V.jar -d /tmp/inter-$V
+            gzip -9 -c /tmp/inter-$V/mappings/mappings.tiny > .ci/mappings/intermediary-$V.tiny.gz
+            ls -l .ci/mappings
+          done
+
+      - name: Probe optional dependency versions
+        continue-on-error: true
+        run: |
+          {
+            for slug in cloth-config dimlib modmenu sodium iris distanthorizons; do
+              echo "=== $slug (1.21.11)"
+              curl -s -H 'User-Agent: ip-compact-ci' "https://api.modrinth.com/v2/project/$slug/version?game_versions=%5B%221.21.11%22%5D" \
+                | jq -r '.[:5][] | "\(.version_number) | \(.loaders|join(",")) | \(.id)"'
+            done
+          } > .ci/modrinth.txt 2>&1
+
+      - name: Gradle build (shipped jar)
+        continue-on-error: true
+        run: |
+          set +e
+          gradle build --console=plain --no-daemon > /tmp/build.log 2>&1
+          echo "$?" > /tmp/build.exit
+          tail -n 5 /tmp/build.log
+
+      - name: Server smoke test (headless runtime check)
+        continue-on-error: true
+        run: |
+          set +e
+          rm -rf /tmp/srv && mkdir -p /tmp/srv/mods && cd /tmp/srv
+          INSTALLER_URL=$(curl -s https://meta.fabricmc.net/v2/versions/installer | jq -r '.[0].url')
+          echo "installer: $INSTALLER_URL"
+          curl -sL -o installer.jar "$INSTALLER_URL"
+          java -jar installer.jar server -mcversion 1.21.11 -loader 0.19.5 -downloadMinecraft > install.log 2>&1
+          find "${GITHUB_WORKSPACE}/build/libs" -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' -exec cp {} mods/ \;
+          curl -sL -o mods/fabric-api.jar "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.4+1.21.11/fabric-api-0.141.4+1.21.11.jar"
+          echo "eula=true" > eula.txt
+          ls -l mods
+          timeout 180 java -Xmx2G -jar fabric-server-launch.jar nogui > server.log 2>&1
+          echo "server exit: $?"
+          {
+            echo "## mod load / mixin / world lines"
+            grep -nE "Immersive Portals|imm_ptl_compact|Mixin|Preparing level|Done \(|ERROR|Exception" server.log | head -60
+            echo
+            echo "## tail"
+            tail -n 30 server.log
+          } > "${GITHUB_WORKSPACE}/.ci/server-smoke.txt"
+
+      - name: Upload jar
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: immersive-portals-compact-${{ github.sha }}
+          path: build/libs/*.jar
+          if-no-files-found: warn
+
+      - name: Compile ported upstream tree (informational)
+        continue-on-error: true
+        run: |
+          set +e
+          gradle compileJava -PportFull --console=plain --no-daemon > /tmp/port.log 2>&1
+          echo "$?" > /tmp/port.exit
+          echo "error lines: $(grep -cE '\.java:[0-9]+: error:' /tmp/port.log)"
+
+      - name: Publish digest
+        if: always()
+        run: |
+          set +e
+          mkdir -p .ci
+                    EXIT=$(cat /tmp/build.exit 2>/dev/null || echo 99)
+          PEXIT=$(cat /tmp/port.exit 2>/dev/null || echo 99)
+          {
+            echo "build exit code: $EXIT"
+            echo
+            echo "## javac errors (max 500 lines)"
+            grep -nE '\.java:[0-9]+: error:|^e: ' /tmp/build.log | head -500
+            echo
+            echo "## gradle failure summary"
+            grep -nE 'What went wrong|Could not resolve|BUILD FAILED|FAILURE:|A problem occurred' /tmp/build.log | head -80
+            echo
+            echo "## last 60 lines"
+            tail -n 60 /tmp/build.log
+          } > .ci/errors.txt
+          {
+            echo "ported tree compile exit: $PEXIT"
+            echo "javac error lines: $(grep -cE '\.java:[0-9]+: error:' /tmp/port.log)"
+            echo
+            echo "## first 400 errors with context"
+            grep -E -A3 '\.java:[0-9]+: error:' /tmp/port.log | sed 's|/home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/||' | head -1400
+            echo
+            echo "## port log tail"
+            tail -n 30 /tmp/port.log
+            echo
+            echo "## error message histogram"
+            grep -E '\.java:[0-9]+: error:' /tmp/port.log | sed -E 's/^.*error: //' | sort | uniq -c | sort -rn | head -40
+            echo
+            echo "## most affected files"
+            grep -oE 'src/ported/java/[A-Za-z0-9_/]+\.java' /tmp/port.log | sort | uniq -c | sort -rn | head -40
+          } > .ci/ported-errors.txt
+          cp /tmp/port.log .ci/port-full.log 2>/dev/null
+          git config user.name 'ci-bot'
+          git config user.email 'ci-bot@users.noreply.github.com'
+          git add -f .ci/modrinth.txt .ci/info.txt .ci/errors.txt .ci/ported-errors.txt .ci/server-smoke.txt .ci/mappings
+          git reset -q .ci/port-full.log 2>/dev/null
+          git commit -m "ci: build digest (jar exit $EXIT, port exit $PEXIT) [skip ci]" || exit 0
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}" || true
