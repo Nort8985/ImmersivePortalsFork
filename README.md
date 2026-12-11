@@ -25,9 +25,10 @@
 | Резолв Sodium 0.8.14 / Iris 1.10.8 / DH 3.4.1 (compileOnly) | ✅ | лог CI |
 | Сборка `.jar` | ✅ | артефакт CI `immersive-portals-compact-<sha>` |
 | Компиляция слоя совместимости и render-guard | ✅ | `gradle build` exit 0 |
+| **Загрузка мода в реальном Fabric-сервере 1.21.11** (entrypoint, mixin-конфиг, access widener, создание мира) | ✅ | `.ci/server-smoke.txt`: `Immersive Portals Compact (Fabric 1.21.11) common init`, `Done (4.2s)!` |
 | Механическая миграция маппингов (714 классов, 63 простых имени) | ✅ | `tools/mapdiff.py` + `tools/apply_simple_renames.py` |
 | Компиляция импортированного дерева (`-PportFull`) | ❌ 2 080 ошибок из 2 488 исходных | `.ci/ported-errors.txt` |
-| **Запуск игры в 5 конфигурациях** | ❌ **не проводился** | в песочнице нет JDK, GPU и клиента игры |
+| **Запуск клиента игры в 5 конфигурациях** | ❌ **не проводился** | в песочнице нет GPU и клиента игры; проверен только выделенный сервер |
 | Работа порталов, Sodium, Iris, DH, GUI | ❌ не проверялось в рантайме | см. `docs/TEST_REPORT.md` |
 
 ## Сборка

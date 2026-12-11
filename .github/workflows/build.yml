@@ -83,7 +83,7 @@ jobs:
           echo "installer: $INSTALLER_URL"
           curl -sL -o installer.jar "$INSTALLER_URL"
           java -jar installer.jar server -mcversion 1.21.11 -loader 0.19.5 -downloadMinecraft > install.log 2>&1
-          cp "${GITHUB_WORKSPACE}"/build/libs/*.jar mods/ 2>/dev/null
+          find "${GITHUB_WORKSPACE}/build/libs" -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' -exec cp {} mods/ \;
           curl -sL -o mods/fabric-api.jar "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.4+1.21.11/fabric-api-0.141.4+1.21.11.jar"
           echo "eula=true" > eula.txt
           ls -l mods
