@@ -74,6 +74,29 @@ jobs:
           echo "$?" > /tmp/build.exit
           tail -n 5 /tmp/build.log
 
+      - name: Server smoke test (headless runtime check)
+        continue-on-error: true
+        run: |
+          set +e
+          rm -rf /tmp/srv && mkdir -p /tmp/srv/mods && cd /tmp/srv
+          INSTALLER_URL=$(curl -s https://meta.fabricmc.net/v2/versions/installer | jq -r '.[0].url')
+          echo "installer: $INSTALLER_URL"
+          curl -sL -o installer.jar "$INSTALLER_URL"
+          java -jar installer.jar server -mcversion 1.21.11 -loader 0.19.5 -downloadMinecraft > install.log 2>&1
+          cp "${GITHUB_WORKSPACE}"/build/libs/*.jar mods/ 2>/dev/null
+          curl -sL -o mods/fabric-api.jar "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.4+1.21.11/fabric-api-0.141.4+1.21.11.jar"
+          echo "eula=true" > eula.txt
+          ls -l mods
+          timeout 180 java -Xmx2G -jar fabric-server-launch.jar nogui > server.log 2>&1
+          echo "server exit: $?"
+          {
+            echo "## mod load / mixin / world lines"
+            grep -nE "Immersive Portals|imm_ptl_compact|Mixin|Preparing level|Done \(|ERROR|Exception" server.log | head -60
+            echo
+            echo "## tail"
+            tail -n 30 server.log
+          } > "${GITHUB_WORKSPACE}/.ci/server-smoke.txt"
+
       - name: Upload jar
         if: always()
         continue-on-error: true
@@ -129,7 +152,7 @@ jobs:
           cp /tmp/port.log .ci/port-full.log 2>/dev/null
           git config user.name 'ci-bot'
           git config user.email 'ci-bot@users.noreply.github.com'
-          git add -f .ci/modrinth.txt .ci/info.txt .ci/errors.txt .ci/ported-errors.txt .ci/mappings
+          git add -f .ci/modrinth.txt .ci/info.txt .ci/errors.txt .ci/ported-errors.txt .ci/server-smoke.txt .ci/mappings
           git reset -q .ci/port-full.log 2>/dev/null
           git commit -m "ci: build digest (jar exit $EXIT, port exit $PEXIT) [skip ci]" || exit 0
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
