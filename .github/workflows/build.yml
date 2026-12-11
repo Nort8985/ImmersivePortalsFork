@@ -42,6 +42,17 @@ jobs:
             ls -l .ci/mappings
           done
 
+      - name: Probe optional dependency versions
+        continue-on-error: true
+        run: |
+          {
+            for slug in cloth-config dimlib modmenu sodium iris distanthorizons; do
+              echo "=== $slug (1.21.11)"
+              curl -s -H 'User-Agent: ip-compact-ci' "https://api.modrinth.com/v2/project/$slug/version?game_versions=%5B%221.21.11%22%5D" \
+                | jq -r '.[:5][] | "\(.version_number) | \(.loaders|join(",")) | \(.id)"'
+            done
+          } > .ci/modrinth.txt 2>&1
+
       - name: Gradle build (shipped jar)
         continue-on-error: true
         run: |
@@ -94,7 +105,7 @@ jobs:
           cp /tmp/port.log .ci/port-full.log 2>/dev/null
           git config user.name 'ci-bot'
           git config user.email 'ci-bot@users.noreply.github.com'
-          git add -f .ci/info.txt .ci/errors.txt .ci/build.log .ci/ported-errors.txt .ci/mappings
+          git add -f .ci/modrinth.txt .ci/info.txt .ci/errors.txt .ci/build.log .ci/ported-errors.txt .ci/mappings
           git reset -q .ci/port-full.log 2>/dev/null
           git commit -m "ci: build digest (jar exit $EXIT, port exit $PEXIT) [skip ci]" || exit 0
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true

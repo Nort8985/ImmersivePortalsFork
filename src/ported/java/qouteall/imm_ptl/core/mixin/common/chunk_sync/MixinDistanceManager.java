@@ -30,7 +30,7 @@ public abstract class MixinDistanceManager implements IEDistanceManager {
     private Long2ObjectMap<ObjectSet<ServerPlayer>> playersPerChunk;
     
     @Shadow
-    protected abstract SortedArraySet<Ticket<?>> getTickets(long position);
+    protected abstract SortedArraySet<Ticket> getTickets(long position);
     
     // avoid NPE
     @Inject(method = "Lnet/minecraft/server/level/DistanceManager;removePlayer(Lnet/minecraft/core/SectionPos;Lnet/minecraft/server/level/ServerPlayer;)V", at = @At("HEAD"))
@@ -55,7 +55,7 @@ public abstract class MixinDistanceManager implements IEDistanceManager {
     }
     
     @Override
-    public SortedArraySet<Ticket<?>> portal_getTicketSet(long chunkPos) {
+    public SortedArraySet<Ticket> portal_getTicketSet(long chunkPos) {
         return getTickets(chunkPos);
     }
 }
