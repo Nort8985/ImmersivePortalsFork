@@ -1,8 +1,1520 @@
 ported tree compile exit: 1
-javac error lines: 0
+javac error lines: 2178
 
-## first 300 errors
+## first 400 errors with context
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/DelegatedChunkGenerator.java:58: error: cannot find symbol
+    public void applyCarvers(WorldGenRegion worldGenRegion, long l, RandomState randomState, BiomeManager biomeManager, StructureManager structureManager, ChunkAccess chunkAccess, GenerationStep.Carving carving) {
+                                                                                                                                                                                                  ^
+  symbol:   class Carving
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/DelegatedChunkGenerator.java:149: error: cannot find symbol
+    public WeightedRandomList<MobSpawnSettings.SpawnerData> getMobsAt(Holder<Biome> holder, StructureManager structureManager, MobCategory mobCategory, BlockPos blockPos) {
+           ^
+  symbol:   class WeightedRandomList
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/NormalSkylandGenerator.java:17: error: cannot find symbol
+import net.minecraft.server.level.progress.ChunkProgressListener;
+                                          ^
+  symbol:   class ChunkProgressListener
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/NormalSkylandGenerator.java:60: error: cannot inherit from final NoiseBasedChunkGenerator
+public class NormalSkylandGenerator extends NoiseBasedChunkGenerator {
+                                            ^
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:23: error: package qouteall.dimlib does not exist
+import qouteall.dimlib.DimensionTemplate;
+                      ^
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:24: error: package qouteall.dimlib.api does not exist
+import qouteall.dimlib.api.DimensionAPI;
+                          ^
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:70: error: cannot find symbol
+    public static final DimensionTemplate SKYLAND_TEMPLATE = new DimensionTemplate(
+                        ^
+  symbol:   class DimensionTemplate
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:80: error: cannot find symbol
+    public static final DimensionTemplate BRIGHT_SKYLAND_TEMPLATE = new DimensionTemplate(
+                        ^
+  symbol:   class DimensionTemplate
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:90: error: cannot find symbol
+    public static final DimensionTemplate CHAOS_TEMPLATE = new DimensionTemplate(
+                        ^
+  symbol:   class DimensionTemplate
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:101: error: cannot find symbol
+    public static final DimensionTemplate BRIGHT_VOID_TEMPLATE = new DimensionTemplate(
+                        ^
+  symbol:   class DimensionTemplate
+--
+src/ported/java/qouteall/imm_ptl/core/portal/animation/PortalAnimationDriver.java:16: error: cannot find symbol
+    static final Map<ResourceLocation, Function<CompoundTag, PortalAnimationDriver>> deserializerRegistry =
+                     ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/core/portal/animation/PortalAnimationDriver.java:19: error: cannot find symbol
+    public static void registerDeserializer(ResourceLocation key, Function<CompoundTag, PortalAnimationDriver> deserializer) {
+                                            ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/peripheral/CommandStickItem.java:21: error: cannot find symbol
+import net.minecraft.world.InteractionResultHolder;
+                          ^
+  symbol:   class InteractionResultHolder
+--
+src/ported/java/qouteall/imm_ptl/peripheral/CommandStickItem.java:110: error: cannot find symbol
+    public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
+           ^
+  symbol:   class InteractionResultHolder
+--
+src/ported/java/qouteall/imm_ptl/peripheral/PeripheralModMain.java:7: error: package net.fabricmc.fabric.api.object.builder.v1.block does not exist
+import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
+                                                      ^
+src/ported/java/qouteall/imm_ptl/peripheral/PeripheralModMain.java:17: error: package qouteall.dimlib.api does not exist
+import qouteall.dimlib.api.DimensionAPI;
+                          ^
+src/ported/java/qouteall/imm_ptl/peripheral/PeripheralModMain.java:83: error: cannot find symbol
+    public static void registerItems(BiConsumer<ResourceLocation, Item> regFunc) {
+                                                ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/peripheral/PeripheralModMain.java:100: error: cannot find symbol
+    public static void registerBlocks(BiConsumer<ResourceLocation, Block> regFunc) {
+                                                 ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/peripheral/PeripheralModMain.java:108: error: cannot find symbol
+        BiConsumer<ResourceLocation, MapCodec<? extends ChunkGenerator>> regFunc
+                   ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/peripheral/PeripheralModMain.java:121: error: cannot find symbol
+        BiConsumer<ResourceLocation, MapCodec<? extends BiomeSource>> regFunc
+                   ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/peripheral/PeripheralModMain.java:130: error: cannot find symbol
+        BiConsumer<ResourceLocation, CreativeModeTab> regFunc
+                   ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/peripheral/platform_specific/PeripheralModEntryClient.java:4: error: package net.fabricmc.fabric.api.blockrenderlayer.v1 does not exist
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+                                                  ^
+src/ported/java/qouteall/imm_ptl/core/portal/custom_portal_gen/CustomPortalGeneration.java:110: error: cannot find symbol
+    public ResourceLocation identifier = null;
+           ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java:38: error: cannot find symbol
+    private final ResourceLocation dimIconPath;
+                  ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimStackManagement.java:21: error: package qouteall.dimlib.api does not exist
+import qouteall.dimlib.api.DimensionAPI;
+                          ^
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimensionStackAPI.java:13: error: package qouteall.dimlib.api does not exist
+import qouteall.dimlib.api.DimensionAPI;
+                          ^
+src/ported/java/qouteall/imm_ptl/peripheral/wand/PortalWandItem.java:22: error: cannot find symbol
+import net.minecraft.world.InteractionResultHolder;
+                          ^
+  symbol:   class InteractionResultHolder
+--
+src/ported/java/qouteall/imm_ptl/peripheral/wand/PortalWandItem.java:182: error: cannot find symbol
+    public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
+           ^
+  symbol:   class InteractionResultHolder
+--
+src/ported/java/qouteall/imm_ptl/peripheral/mixin/common/dim_stack/MixinMinecraftServer_DimStack_CVB.java:6: error: cannot find symbol
+import net.minecraft.server.level.progress.ChunkProgressListener;
+                                          ^
+  symbol:   class ChunkProgressListener
+--
+src/ported/java/qouteall/imm_ptl/peripheral/mixin/common/dim_stack/MixinMinecraftServer_DimStack_CVB.java:34: error: cannot find symbol
+    private void onBeforeSetupSpawn(ChunkProgressListener worldGenerationProgressListener, CallbackInfo ci) {
+                                    ^
+  symbol:   class ChunkProgressListener
+--
+src/ported/java/qouteall/imm_ptl/peripheral/mixin/common/dim_stack/MixinMinecraftServer_DimStack_CVB.java:43: error: cannot find symbol
+        ChunkProgressListener worldGenerationProgressListener, CallbackInfo ci
+        ^
+  symbol:   class ChunkProgressListener
+--
+src/ported/java/qouteall/imm_ptl/peripheral/mixin/common/dfu/MixinItemStackComponentizationFix.java:22: error: ItemStackData has private access in ItemStackComponentizationFix
+        ItemStackComponentizationFix.ItemStackData itemStackData, Dynamic<?> tag, CallbackInfo ci
+                                    ^
+src/ported/java/qouteall/imm_ptl/core/CHelper.java:156: error: cannot find symbol
+    public static ResourceLocation getDimensionIconPath(ResourceKey<Level> dimension) {
+                  ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/core/IPModMain.java:155: error: cannot find symbol
+    public static void registerBlocks(BiConsumer<ResourceLocation, PortalPlaceholderBlock> regFunc) {
+                                                 ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/core/portal/PortalPlaceholderBlock.java:5: error: package net.fabricmc.fabric.api.object.builder.v1.block does not exist
+import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
+                                                      ^
+src/ported/java/qouteall/imm_ptl/core/IPModMain.java:162: error: cannot find symbol
+    public static void registerEntityTypes(BiConsumer<ResourceLocation, EntityType<?>> regFunc) {
+                                                      ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/core/portal/global_portals/GlobalPortalStorage.java:31: error: package qouteall.dimlib.api does not exist
+import qouteall.dimlib.api.DimensionAPI;
+                          ^
+src/ported/java/qouteall/imm_ptl/core/teleportation/ServerTeleportationManager.java:23: error: package qouteall.dimlib.api does not exist
+import qouteall.dimlib.api.DimensionAPI;
+                          ^
+src/ported/java/qouteall/imm_ptl/core/ScaleUtils.java:26: error: cannot find symbol
+    public static final ResourceLocation IPORTAL_SCALING =
+                        ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/core/render/renderer/PortalRenderer.java:3: error: cannot find symbol
+import com.mojang.blaze3d.platform.GlStateManager;
+                                  ^
+  symbol:   class GlStateManager
+--
+src/ported/java/qouteall/imm_ptl/core/render/renderer/RendererUsingStencil.java:3: error: cannot find symbol
+import com.mojang.blaze3d.platform.GlStateManager;
+                                  ^
+  symbol:   class GlStateManager
+--
+src/ported/java/qouteall/imm_ptl/core/render/renderer/RendererUsingFrameBuffer.java:4: error: cannot find symbol
+import com.mojang.blaze3d.platform.GlStateManager;
+                                  ^
+  symbol:   class GlStateManager
+--
+src/ported/java/qouteall/imm_ptl/core/render/renderer/RendererDebug.java:3: error: cannot find symbol
+import com.mojang.blaze3d.platform.GlStateManager;
+                                  ^
+  symbol:   class GlStateManager
+--
+src/ported/java/qouteall/imm_ptl/core/compat/iris_compatibility/IPIrisHelper.java:4: error: cannot find symbol
+import com.mojang.blaze3d.platform.GlStateManager;
+                                  ^
+  symbol:   class GlStateManager
+--
+src/ported/java/qouteall/imm_ptl/core/compat/iris_compatibility/IrisPortalRenderer.java:4: error: cannot find symbol
+import com.mojang.blaze3d.platform.GlStateManager;
+                                  ^
+  symbol:   class GlStateManager
+--
+src/ported/java/qouteall/imm_ptl/core/compat/iris_compatibility/ExperimentalIrisPortalRenderer.java:3: error: cannot find symbol
+import com.mojang.blaze3d.platform.GlStateManager;
+                                  ^
+  symbol:   class GlStateManager
+--
+src/ported/java/qouteall/imm_ptl/core/compat/mixin/sodium/MixinSodiumShaderLoader.java:6: error: cannot find symbol
+import com.mojang.blaze3d.shaders.Program;
+                                 ^
+  symbol:   class Program
+--
+src/ported/java/qouteall/imm_ptl/core/compat/mixin/sodium/MixinSodiumShaderLoader.java:27: error: cannot find symbol
+        ResourceLocation name,
+        ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/core/compat/mixin/sodium/MixinSodiumOcclusionCuller.java:44: error: cannot find symbol
+        OcclusionCuller.Visitor visitor, Viewport viewport, float searchDistance, boolean useOcclusionCulling, int frame
+                       ^
+  symbol:   class Visitor
+--
+src/ported/java/qouteall/imm_ptl/core/compat/mixin/iris/MixinIrisTransformPatcher.java:3: error: cannot find symbol
+import com.mojang.blaze3d.shaders.Program;
+                                 ^
+  symbol:   class Program
+--
+src/ported/java/qouteall/imm_ptl/core/platform_specific/O_O.java:202: error: cannot find symbol
+    public static ResourceLocation getModIconLocation(String modid) {
+                  ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/core/platform_specific/mixin/common/MixinServerPlayerEntity_MA.java:21: error: cannot find symbol
+        DimensionTransition dimensionTransition, CallbackInfoReturnable<Entity> cir
+        ^
+  symbol:   class DimensionTransition
+--
+src/ported/java/qouteall/imm_ptl/core/chunk_loading/ImmPtlChunkTickets.java:13: error: cannot find symbol
+import net.minecraft.server.level.ChunkTaskPriorityQueueSorter;
+                                 ^
+  symbol:   class ChunkTaskPriorityQueueSorter
+--
+src/ported/java/qouteall/imm_ptl/core/chunk_loading/ImmPtlChunkTickets.java:19: error: cannot find symbol
+import net.minecraft.util.thread.ProcessorMailbox;
+                                ^
+  symbol:   class ProcessorMailbox
+--
+src/ported/java/qouteall/imm_ptl/core/chunk_loading/ImmPtlChunkTickets.java:24: error: package qouteall.dimlib.api does not exist
+import qouteall.dimlib.api.DimensionAPI;
+                          ^
+src/ported/java/qouteall/imm_ptl/core/chunk_loading/EntitySync.java:8: error: package qouteall.dimlib.api does not exist
+import qouteall.dimlib.api.DimensionAPI;
+                          ^
+src/ported/java/qouteall/imm_ptl/core/chunk_loading/ImmPtlChunkTracking.java:21: error: package qouteall.dimlib.api does not exist
+import qouteall.dimlib.api.DimensionAPI;
+                          ^
+src/ported/java/qouteall/imm_ptl/core/ClientWorldLoader.java:29: error: package qouteall.dimlib.api does not exist
+import qouteall.dimlib.api.DimensionAPI;
+                          ^
+src/ported/java/qouteall/imm_ptl/core/render/MyRenderHelper.java:4: error: cannot find symbol
+import com.mojang.blaze3d.platform.GlStateManager;
+                                  ^
+  symbol:   class GlStateManager
+--
+src/ported/java/qouteall/imm_ptl/core/render/MyRenderHelper.java:8: error: cannot find symbol
+import com.mojang.blaze3d.vertex.BufferUploader;
+                                ^
+  symbol:   class BufferUploader
+--
+src/ported/java/qouteall/imm_ptl/core/render/MyRenderHelper.java:58: error: cannot find symbol
+    public static final SignalBiArged<ResourceProvider, Consumer<ShaderInstance>> loadShaderSignal =
+                                                                 ^
+  symbol:   class ShaderInstance
+--
+src/ported/java/qouteall/imm_ptl/core/render/MyRenderHelper.java:122: error: cannot find symbol
+    public static class DrawFbInAreaShader extends ShaderInstance {
+                                                   ^
+  symbol:   class ShaderInstance
+--
+src/ported/java/qouteall/imm_ptl/core/render/MyRenderHelper.java:143: error: cannot find symbol
+    public static ShaderInstance portalAreaShader;
+                  ^
+  symbol:   class ShaderInstance
+--
+src/ported/java/qouteall/imm_ptl/core/render/MyRenderHelper.java:144: error: cannot find symbol
+    public static ShaderInstance blitScreenNoBlendShader;
+                  ^
+  symbol:   class ShaderInstance
+--
+src/ported/java/qouteall/imm_ptl/core/render/GuiPortalRendering.java:4: error: cannot find symbol
+import com.mojang.blaze3d.platform.GlStateManager;
+                                  ^
+  symbol:   class GlStateManager
+--
+src/ported/java/qouteall/imm_ptl/core/render/ShaderCodeTransformation.java:3: error: cannot find symbol
+import com.mojang.blaze3d.shaders.Program;
+                                 ^
+  symbol:   class Program
+--
+src/ported/java/qouteall/imm_ptl/core/render/ShaderCodeTransformation.java:22: error: package Program does not exist
+    private static boolean matches(ShaderType me, Program.Type type) {
+                                                         ^
+src/ported/java/qouteall/imm_ptl/core/render/ShaderCodeTransformation.java:72: error: package Program does not exist
+    public static String transform(Program.Type type, String shaderId, String inputCode) {
+                                          ^
+src/ported/java/qouteall/imm_ptl/core/render/ShaderCodeTransformation.java:99: error: package Program does not exist
+    private static Config getConfig(Program.Type type, String shaderId) {
+                                           ^
+src/ported/java/qouteall/imm_ptl/core/render/PortalEntityRenderer.java:19: error: wrong number of type arguments; required 2
+public class PortalEntityRenderer extends EntityRenderer<Portal> {
+                                                        ^
+src/ported/java/qouteall/imm_ptl/core/render/PortalEntityRenderer.java:52: error: cannot find symbol
+    public ResourceLocation getTextureLocation(Portal portal) {
+           ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/core/render/ViewAreaRenderer.java:3: error: cannot find symbol
+import com.mojang.blaze3d.platform.GlStateManager;
+                                  ^
+  symbol:   class GlStateManager
+--
+src/ported/java/qouteall/imm_ptl/core/render/ViewAreaRenderer.java:6: error: cannot find symbol
+import com.mojang.blaze3d.vertex.BufferUploader;
+                                ^
+  symbol:   class BufferUploader
+--
+src/ported/java/qouteall/imm_ptl/core/render/context_management/CloudContext.java:3: error: cannot find symbol
+import com.mojang.blaze3d.vertex.VertexBuffer;
+                                ^
+  symbol:   class VertexBuffer
+--
+src/ported/java/qouteall/imm_ptl/core/render/context_management/CloudContext.java:26: error: cannot find symbol
+    public VertexBuffer cloudsBuffer = null;
+           ^
+  symbol:   class VertexBuffer
+--
+src/ported/java/qouteall/imm_ptl/core/render/OverlayRendering.java:72: error: cannot find symbol
+    public static List<BakedQuad> getQuads(BakedModel model, BlockState blockState, Vec3 portalNormal) {
+                                           ^
+  symbol:   class BakedModel
+--
+src/ported/java/qouteall/imm_ptl/core/render/LoadingIndicatorRenderer.java:10: error: wrong number of type arguments; required 2
+public class LoadingIndicatorRenderer extends EntityRenderer<LoadingIndicatorEntity> {
+                                                            ^
+src/ported/java/qouteall/imm_ptl/core/render/LoadingIndicatorRenderer.java:16: error: cannot find symbol
+    public ResourceLocation getTextureLocation(LoadingIndicatorEntity var1) {
+           ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/core/McHelper.java:89: error: cannot find symbol
+    public static ResourceLocation newResourceLocation(String a, String b) {
+                  ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/core/McHelper.java:93: error: cannot find symbol
+    public static ResourceLocation newResourceLocation(String a) {
+                  ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/core/McHelper.java:743: error: cannot find symbol
+    public static ResourceLocation dimensionTypeId(ResourceKey<Level> dimType) {
+                  ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/core/McHelper.java:896: error: cannot find symbol
+    public static String readTextResource(ResourceLocation identifier) {
+                                          ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/core/commands/ClientDebugCommand.java:853: error: cannot find symbol
+            String str, int integer, double doubleNum, ResourceLocation identifier,
+                                                       ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/core/IPMcHelper.java:3: error: cannot find symbol
+import com.mojang.blaze3d.platform.GlUtil;
+                                  ^
+  symbol:   class GlUtil
+--
+src/ported/java/qouteall/imm_ptl/core/network/PacketRedirection.java:47: error: cannot find symbol
+    public static final ResourceLocation payloadId =
+                        ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/common/position_sync/MixinServerGamePacketListenerImpl.java:183: error: cannot find symbol
+        Set<RelativeMovement> relativeAttrs
+            ^
+  symbol:   class RelativeMovement
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/common/chunk_sync/IEDistanceManager.java:4: error: cannot find symbol
+import net.minecraft.server.level.ChunkTaskPriorityQueueSorter;
+                                 ^
+  symbol:   class ChunkTaskPriorityQueueSorter
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/common/chunk_sync/IEDistanceManager.java:22: error: cannot find symbol
+    ChunkTaskPriorityQueueSorter ip_getTicketThrottler();
+    ^
+  symbol:   class ChunkTaskPriorityQueueSorter
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/common/chunk_sync/IEChunkTaskPriorityQueueSorter.java:3: error: cannot find symbol
+import net.minecraft.server.level.ChunkTaskPriorityQueueSorter;
+                                 ^
+  symbol:   class ChunkTaskPriorityQueueSorter
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/common/chunk_sync/IEChunkTaskPriorityQueueSorter.java:4: error: cannot find symbol
+import net.minecraft.util.thread.ProcessorMailbox;
+                                ^
+  symbol:   class ProcessorMailbox
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/common/chunk_sync/IEChunkTaskPriorityQueueSorter.java:12: error: cannot find symbol
+    ProcessorMailbox<StrictQueue.IntRunnable> ip_getMailBox();
+    ^
+  symbol:   class ProcessorMailbox
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/common/chunk_sync/IEChunkTaskPriorityQueueSorter.java:12: error: cannot find symbol
+    ProcessorMailbox<StrictQueue.IntRunnable> ip_getMailBox();
+                                ^
+  symbol:   class IntRunnable
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/MixinShaderInstanceForIris.java:3: error: cannot find symbol
+import com.mojang.blaze3d.shaders.Program;
+                                 ^
+  symbol:   class Program
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/MixinShaderInstanceForIris.java:23: error: package Program does not exist
+    private static Map redirectGetProgramCache(Program.Type type) {
+                                                      ^
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/optimization/MixinLevelRenderer_Clouds.java:4: error: cannot find symbol
+import com.mojang.blaze3d.vertex.VertexBuffer;
+                                ^
+  symbol:   class VertexBuffer
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/optimization/MixinLevelRenderer_Clouds.java:38: error: cannot find symbol
+    private VertexBuffer cloudBuffer;
+            ^
+  symbol:   class VertexBuffer
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/MixinGlStateManager.java:3: error: cannot find symbol
+import com.mojang.blaze3d.platform.GlStateManager;
+                                  ^
+  symbol:   class GlStateManager
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/MixinMultiBufferSourceBufferSource.java:3: error: cannot find symbol
+import com.mojang.blaze3d.platform.GlStateManager;
+                                  ^
+  symbol:   class GlStateManager
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/MixinRenderSystem_Clipping.java:23: error: cannot find symbol
+    private static void onSetShader(Supplier<ShaderInstance> supplier, CallbackInfo ci) {
+                                             ^
+  symbol:   class ShaderInstance
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/shader/MixinShaderInstance.java:3: error: cannot find symbol
+import com.mojang.blaze3d.shaders.Shader;
+                                 ^
+  symbol:   class Shader
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/shader/MixinGameRenderer_Shaders.java:20: error: cannot find symbol
+    private Map<String, ShaderInstance> shaders;
+                        ^
+  symbol:   class ShaderInstance
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/shader/MixinProgram.java:4: error: cannot find symbol
+import com.mojang.blaze3d.shaders.Program;
+                                 ^
+  symbol:   class Program
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/shader/MixinProgram.java:23: error: package Program does not exist
+    private static final ThreadLocal<Program.Type> ip_programType = new ThreadLocal<>();
+                                            ^
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/shader/MixinProgram.java:31: error: package Program does not exist
+        Program.Type type, String name, InputStream shaderData,
+               ^
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/shader/MixinProgram.java:45: error: package Program does not exist
+        Program.Type type, String name, InputStream shaderData,
+               ^
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/MixinLevelRenderer.java:8: error: cannot find symbol
+import com.mojang.blaze3d.vertex.VertexBuffer;
+                                ^
+  symbol:   class VertexBuffer
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/MixinLevelRenderer.java:111: error: cannot find symbol
+    private VertexBuffer starBuffer;
+            ^
+  symbol:   class VertexBuffer
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/MixinLevelRenderer.java:115: error: cannot find symbol
+    private VertexBuffer skyBuffer;
+            ^
+  symbol:   class VertexBuffer
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/MixinLevelRenderer.java:119: error: cannot find symbol
+    private VertexBuffer darkBuffer;
+            ^
+  symbol:   class VertexBuffer
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/MixinLevelRenderer.java:123: error: cannot find symbol
+    private VertexBuffer cloudBuffer;
+            ^
+  symbol:   class VertexBuffer
+--
+src/ported/java/qouteall/imm_ptl/core/mixin/client/sync/MixinReceivingLevelScreen.java:3: error: cannot find symbol
+import net.minecraft.client.gui.screens.ReceivingLevelScreen;
+                                       ^
+  symbol:   class ReceivingLevelScreen
+--
+src/ported/java/qouteall/q_misc_util/dimension/DimensionIntId.java:16: error: package qouteall.dimlib.api does not exist
+import qouteall.dimlib.api.DimensionAPI;
+                          ^
+src/ported/java/qouteall/q_misc_util/dimension/DimensionIntId.java:26: error: cannot find symbol
+    public static final ResourceLocation DYNAMIC_UPDATE_EVENT_EARLY_PHASE =
+                        ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/q_misc_util/Helper.java:504: error: cannot find symbol
+    public static ResourceKey<Level> dimIdToKey(ResourceLocation identifier) {
+                                                ^
+  symbol:   class ResourceLocation
+--
+src/ported/java/qouteall/q_misc_util/mixin/MixinMinecraftServer_Misc.java:7: error: cannot find symbol
+import net.minecraft.server.level.progress.ChunkProgressListener;
+                                          ^
+  symbol:   class ChunkProgressListener
+--
+src/ported/java/qouteall/q_misc_util/mixin/MixinMinecraftServer_Misc.java:8: error: cannot find symbol
+import net.minecraft.server.level.progress.ChunkProgressListenerFactory;
+                                          ^
+  symbol:   class ChunkProgressListenerFactory
+--
+src/ported/java/qouteall/q_misc_util/mixin/MixinMinecraftServer_Misc.java:53: error: cannot find symbol
+        Thread thread, LevelStorageSource.LevelStorageAccess levelStorageAccess, PackRepository packRepository, WorldStem worldStem, Proxy proxy, DataFixer dataFixer, Services services, ChunkProgressListenerFactory chunkProgressListenerFactory, CallbackInfo ci
+                                                                                                                                                                                          ^
+  symbol:   class ChunkProgressListenerFactory
+--
+src/ported/java/qouteall/q_misc_util/mixin/MixinMinecraftServer_Misc.java:59: error: cannot find symbol
+    private void onWorldsCreated(ChunkProgressListener listener, CallbackInfo ci) {
+                                 ^
+  symbol:   class ChunkProgressListener
+--
+src/ported/java/qouteall/imm_ptl/peripheral/mixin/client/dim_stack/MixinCreateWorldScreenMoreTab_CVB.java:16: error: CreateWorldScreen.MoreTab has private access in CreateWorldScreen
+@Mixin(CreateWorldScreen.MoreTab.class)
+                        ^
+src/ported/java/qouteall/imm_ptl/core/mixin/common/chunk_sync/IEChunkTaskPriorityQueueSorter.java:9: error: cannot find symbol
+@Mixin(ChunkTaskPriorityQueueSorter.class)
+       ^
+  symbol: class ChunkTaskPriorityQueueSorter
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/MixinShaderInstanceForIris.java:13: error: cannot find symbol
+@Mixin(ShaderInstance.class)
+       ^
+  symbol: class ShaderInstance
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/MixinGlStateManager.java:14: error: cannot find symbol
+@Mixin(value = GlStateManager.class, remap = false)
+               ^
+  symbol: class GlStateManager
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/shader/MixinShaderInstance.java:18: error: cannot find symbol
+@Mixin(ShaderInstance.class)
+       ^
+  symbol: class ShaderInstance
+src/ported/java/qouteall/imm_ptl/core/mixin/client/render/shader/MixinProgram.java:19: error: cannot find symbol
+@Mixin(value = Program.class)
+               ^
+  symbol: class Program
+src/ported/java/qouteall/imm_ptl/core/mixin/client/sync/MixinReceivingLevelScreen.java:6: error: cannot find symbol
+@Mixin(ReceivingLevelScreen.class)
+       ^
+  symbol: class ReceivingLevelScreen
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/DelegatedChunkGenerator.java:57: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/DelegatedChunkGenerator.java:117: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/DelegatedChunkGenerator.java:119: error: method createStructures in class ChunkGenerator cannot be applied to given types;
+        super.createStructures(registryAccess, chunkGeneratorStructureState, structureManager, chunkAccess, structureTemplateManager);
+             ^
+  required: RegistryAccess,ChunkGeneratorStructureState,StructureManager,ChunkAccess,StructureTemplateManager,ResourceKey<Level>
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/ErrorTerrainGenerator.java:36: error: ErrorTerrainGenerator is not abstract and does not override abstract method applyCarvers(WorldGenRegion,long,RandomState,BiomeManager,StructureManager,ChunkAccess) in ChunkGenerator
+public class ErrorTerrainGenerator extends DelegatedChunkGenerator {
+       ^
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/NormalSkylandGenerator.java:212: error: cannot find symbol
+                    holder -> !holder.key().location().getPath().equals("mineshafts")
+                                           ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:70: error: cannot find symbol
+    public static final DimensionTemplate SKYLAND_TEMPLATE = new DimensionTemplate(
+                                                                 ^
+  symbol:   class DimensionTemplate
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:80: error: cannot find symbol
+    public static final DimensionTemplate BRIGHT_SKYLAND_TEMPLATE = new DimensionTemplate(
+                                                                        ^
+  symbol:   class DimensionTemplate
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:90: error: cannot find symbol
+    public static final DimensionTemplate CHAOS_TEMPLATE = new DimensionTemplate(
+                                                               ^
+  symbol:   class DimensionTemplate
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:101: error: cannot find symbol
+    public static final DimensionTemplate BRIGHT_VOID_TEMPLATE = new DimensionTemplate(
+                                                                     ^
+  symbol:   class DimensionTemplate
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:123: error: cannot find symbol
+        DimensionTemplate.registerDimensionTemplate(
+        ^
+  symbol:   variable DimensionTemplate
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:126: error: cannot find symbol
+        DimensionTemplate.registerDimensionTemplate(
+        ^
+  symbol:   variable DimensionTemplate
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:129: error: cannot find symbol
+        DimensionTemplate.registerDimensionTemplate(
+        ^
+  symbol:   variable DimensionTemplate
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:132: error: cannot find symbol
+        DimensionTemplate.registerDimensionTemplate(
+        ^
+  symbol:   variable DimensionTemplate
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:145: error: cannot find symbol
+            DimensionAPI.addDimensionIfNotExists(
+            ^
+  symbol:   variable DimensionAPI
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:147: error: cannot find symbol
+                BRIGHT_SKYLAND.location(),
+                              ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:153: error: cannot find symbol
+            DimensionAPI.addDimensionIfNotExists(
+            ^
+  symbol:   variable DimensionAPI
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:155: error: cannot find symbol
+                SKYLAND.location(),
+                       ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:161: error: cannot find symbol
+            DimensionAPI.addDimensionIfNotExists(
+            ^
+  symbol:   variable DimensionAPI
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:163: error: cannot find symbol
+                CHAOS.location(),
+                     ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:169: error: cannot find symbol
+            DimensionAPI.addDimensionIfNotExists(
+            ^
+  symbol:   variable DimensionAPI
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:171: error: cannot find symbol
+                VOID.location(),
+                    ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:172: error: package DimensionTemplate does not exist
+                () -> DimensionTemplate.VOID_TEMPLATE.createLevelStem(server)
+                                       ^
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:177: error: cannot find symbol
+            DimensionAPI.addDimensionIfNotExists(
+            ^
+  symbol:   variable DimensionAPI
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:179: error: cannot find symbol
+                BRIGHT_VOID.location(),
+                           ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:194: error: cannot find symbol
+            rm.lookupOrThrow(Registries.BIOME).asLookup(),
+                                              ^
+  symbol:   method asLookup()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:195: error: cannot find symbol
+            rm.lookupOrThrow(Registries.DENSITY_FUNCTION).asLookup(),
+                                                         ^
+  symbol:   method asLookup()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:196: error: cannot find symbol
+            rm.lookupOrThrow(Registries.NOISE).asLookup(),
+                                              ^
+  symbol:   method asLookup()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:197: error: cannot find symbol
+            rm.lookupOrThrow(Registries.NOISE_SETTINGS).asLookup(),
+                                                       ^
+  symbol:   method asLookup()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:198: error: cannot find symbol
+            rm.lookupOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST).asLookup(),
+                                                                                ^
+  symbol:   method asLookup()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:205: error: cannot find symbol
+            rm.lookupOrThrow(Registries.BIOME).asLookup(),
+                                              ^
+  symbol:   method asLookup()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:206: error: cannot find symbol
+            rm.lookupOrThrow(Registries.NOISE_SETTINGS).asLookup()
+                                                       ^
+  symbol:   method asLookup()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java:213: error: cannot find symbol
+        Holder.Reference<Biome> plainsHolder = biomeRegistry.getHolderOrThrow(Biomes.PLAINS);
+                                                            ^
+  symbol:   method getHolderOrThrow(ResourceKey<Biome>)
+--
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimStackInfo.java:142: error: cannot find symbol
+                        .formatted(key.connectorType, key.dimension.location())
+                                                                   ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimStackInfo.java:172: error: cannot find symbol
+            Validate.notNull(world, "Missing dimension %s", dimId.location());
+                                                                 ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimStackEntry.java:25: error: cannot find symbol
+        this.dimensionIdStr = dimension.location().toString();
+                                       ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:83: error: Portal is not abstract and does not override abstract method addAdditionalSaveData(ValueOutput) in Entity
+public class Portal extends Entity implements
+       ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:107: error: method build in class FabricEntityTypeBuilder<T> cannot be applied to given types;
+            .build();
+            ^
+  required: ResourceKey<EntityType<?>>
+--
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:232: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:234: error: incompatible types: Optional<Double> cannot be converted to double
+        width = compoundTag.getDouble("width");
+                                     ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:235: error: incompatible types: Optional<Double> cannot be converted to double
+        height = compoundTag.getDouble("height");
+                                      ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:236: error: incompatible types: Optional<Double> cannot be converted to double
+        thickness = compoundTag.getDouble("thickness");
+                                         ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:244: error: incompatible types: Optional<CompoundTag> cannot be converted to CompoundTag
+            CompoundTag portalShapeTag = compoundTag.getCompound("portalShape");
+                                                                ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:260: error: incompatible types: Optional<Boolean> cannot be converted to boolean
+                boolean shapeNormalized = compoundTag.getBoolean("shapeNormalized");
+                                                                ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:264: error: method getList in class CompoundTag cannot be applied to given types;
+                        compoundTag.getList("specialShape", 6)
+                                   ^
+  required: String
+--
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:269: error: method getList in class CompoundTag cannot be applied to given types;
+                        compoundTag.getList("specialShape", 6),
+                                   ^
+  required: String
+--
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:287: error: incompatible types: Optional<Boolean> cannot be converted to boolean
+            teleportable = compoundTag.getBoolean("teleportable");
+                                                 ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:292: error: incompatible types: Optional<Float> cannot be converted to double
+                compoundTag.getFloat("rotationB"),
+                                    ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:303: error: incompatible types: Optional<Boolean> cannot be converted to boolean
+            interactable = compoundTag.getBoolean("interactable");
+                                                 ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:307: error: incompatible types: Optional<Double> cannot be converted to double
+            scaling = compoundTag.getDouble("scale");
+                                           ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:310: error: incompatible types: Optional<Boolean> cannot be converted to boolean
+            teleportChangesScale = compoundTag.getBoolean("teleportChangesScale");
+                                                         ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:313: error: incompatible types: Optional<Boolean> cannot be converted to boolean
+            teleportChangesGravity = compoundTag.getBoolean("teleportChangesGravity");
+                                                           ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:320: error: incompatible types: Optional<String> cannot be converted to @org.jetbrains.annotations.Nullable String
+            portalTag = compoundTag.getString("portalTag");
+                                             ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:324: error: incompatible types: Optional<Boolean> cannot be converted to boolean
+            fuseView = compoundTag.getBoolean("fuseView");
+                                             ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:328: error: incompatible types: Optional<Boolean> cannot be converted to boolean
+            renderingMergable = compoundTag.getBoolean("renderingMergable");
+                                                      ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:332: error: incompatible types: Optional<Boolean> cannot be converted to boolean
+            crossPortalCollisionEnabled = compoundTag.getBoolean("hasCrossPortalCollision");
+                                                                ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:336: error: method getList in class CompoundTag cannot be applied to given types;
+            ListTag list = compoundTag.getList("commandsOnTeleported", 8);
+                                      ^
+  required: String
+--
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:338: error: cannot find symbol
+                .map(t -> ((StringTag) t).getAsString()).collect(Collectors.toList());
+                                         ^
+  symbol:   method getAsString()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:338: error: incompatible types: inference variable T has incompatible bounds
+                .map(t -> ((StringTag) t).getAsString()).collect(Collectors.toList());
+                                                                ^
+    equality constraints: String
+--
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:345: error: incompatible types: Optional<Boolean> cannot be converted to boolean
+            doRenderPlayer = compoundTag.getBoolean("doRenderPlayer");
+                                                   ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:352: error: incompatible types: Optional<Boolean> cannot be converted to boolean
+            visible = compoundTag.getBoolean("isVisible");
+                                            ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:365: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:542: error: cannot find symbol
+        ServerTaskList.of(getServer()).addTask(MyTaskList.withDelay(tickDelay, () -> {
+                          ^
+  symbol:   method getServer()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:573: error: getBoundingBox() in Portal cannot override getBoundingBox() in Entity
+    public @NotNull AABB getBoundingBox() {
+                         ^
+  overridden method is final
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:915: error: cannot find symbol
+                PortalAPI.serverDimKeyToInt(getServer(), getOriginDim()),
+                                            ^
+  symbol:   method getServer()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:961: error: makeBoundingBox() in Portal cannot override makeBoundingBox() in Entity
+    protected @NotNull AABB makeBoundingBox() {
+                            ^
+  overridden method is final
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:1004: error: cannot find symbol
+                    LOGGER.error("Portal Dest Dimension Missing {}", dimensionTo.location());
+                                                                                ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:1027: error: cannot find symbol
+            LOGGER.error("Client Portal Dest Dimension Missing {}", dimensionTo.location());
+                                                                               ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:1048: error: cannot find symbol
+            level().dimension().location(), getX(), getY(), getZ(),
+                               ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:1049: error: cannot find symbol
+            dimensionTo.location(), getDestPos().x, getDestPos().y, getDestPos().z,
+                       ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:1057: error: no suitable method found for getNearest(double,double,double)
+        return Direction.getNearest(
+                        ^
+    method Direction.getNearest(int,int,int,Direction) is not applicable
+--
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:1311: error: cannot find symbol
+            MinecraftServer server = getServer();
+                                     ^
+  symbol:   method getServer()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:1656: error: cannot find symbol
+        Vec3 oldGravityVec = Vec3.atLowerCornerOf(oldGravityDir.getNormal());
+                                                               ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/Portal.java:1660: error: no suitable method found for getNearest(double,double,double)
+        return Direction.getNearest(
+                        ^
+    method Direction.getNearest(int,int,int,Direction) is not applicable
+--
+src/ported/java/qouteall/q_misc_util/my_util/DQuaternion.java:453: error: incompatible types: Optional<Double> cannot be converted to double
+            compoundTag.getDouble("x"),
+                                 ^
+src/ported/java/qouteall/imm_ptl/core/portal/PortalExtension.java:84: error: incompatible types: Optional<Double> cannot be converted to double
+            motionAffinity = compoundTag.getDouble("motionAffinity");
+                                                  ^
+src/ported/java/qouteall/imm_ptl/core/portal/PortalExtension.java:90: error: incompatible types: Optional<Boolean> cannot be converted to boolean
+            adjustPositionAfterTeleport = compoundTag.getBoolean("adjustPositionAfterTeleport");
+                                                                ^
+src/ported/java/qouteall/imm_ptl/core/portal/PortalExtension.java:97: error: incompatible types: Optional<Boolean> cannot be converted to boolean
+            bindCluster = compoundTag.getBoolean("bindCluster");
+                                                ^
+src/ported/java/qouteall/imm_ptl/core/portal/PortalExtension.java:103: error: cannot find symbol
+        if (compoundTag.hasUUID("reversePortalId")) {
+                       ^
+  symbol:   method hasUUID(String)
+--
+src/ported/java/qouteall/imm_ptl/core/portal/PortalExtension.java:104: error: cannot find symbol
+            reversePortalId = compoundTag.getUUID("reversePortalId");
+                                         ^
+  symbol:   method getUUID(String)
+--
+src/ported/java/qouteall/imm_ptl/core/portal/PortalExtension.java:109: error: cannot find symbol
+        if (compoundTag.hasUUID("flippedPortalId")) {
+                       ^
+  symbol:   method hasUUID(String)
+--
+src/ported/java/qouteall/imm_ptl/core/portal/PortalExtension.java:110: error: cannot find symbol
+            flippedPortalId = compoundTag.getUUID("flippedPortalId");
+                                         ^
+  symbol:   method getUUID(String)
+--
+src/ported/java/qouteall/imm_ptl/core/portal/PortalExtension.java:115: error: cannot find symbol
+        if (compoundTag.hasUUID("parallelPortalId")) {
+                       ^
+  symbol:   method hasUUID(String)
+--
+src/ported/java/qouteall/imm_ptl/core/portal/PortalExtension.java:116: error: cannot find symbol
+            parallelPortalId = compoundTag.getUUID("parallelPortalId");
+                                          ^
+  symbol:   method getUUID(String)
+--
+src/ported/java/qouteall/imm_ptl/core/portal/PortalExtension.java:130: error: cannot find symbol
+            compoundTag.putUUID("reversePortalId", reversePortalId);
+                       ^
+  symbol:   method putUUID(String,@org.jetbrains.annotations.Nullable UUID)
+--
+src/ported/java/qouteall/imm_ptl/core/portal/PortalExtension.java:133: error: cannot find symbol
+            compoundTag.putUUID("flippedPortalId", flippedPortalId);
+                       ^
+  symbol:   method putUUID(String,@org.jetbrains.annotations.Nullable UUID)
+--
+src/ported/java/qouteall/imm_ptl/core/portal/PortalExtension.java:136: error: cannot find symbol
+            compoundTag.putUUID("parallelPortalId", parallelPortalId);
+                       ^
+  symbol:   method putUUID(String,@org.jetbrains.annotations.Nullable UUID)
+--
+src/ported/java/qouteall/imm_ptl/core/portal/PortalRenderInfo.java:213: error: cannot find symbol
+        ProfilerFiller profiler = Minecraft.getInstance().getProfiler();
+                                                         ^
+  symbol:   method getProfiler()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/animation/PortalAnimation.java:68: error: incompatible types: Optional<CompoundTag> cannot be converted to CompoundTag
+            defaultAnimation = DefaultPortalAnimation.fromNbt(tag.getCompound("animation"));
+                                                                             ^
+src/ported/java/qouteall/imm_ptl/core/portal/animation/PortalAnimation.java:71: error: incompatible types: Optional<CompoundTag> cannot be converted to CompoundTag
+            defaultAnimation = DefaultPortalAnimation.fromNbt(tag.getCompound("defaultAnimation"));
+                                                                             ^
+src/ported/java/qouteall/imm_ptl/core/portal/animation/PortalAnimation.java:78: error: method getList in class CompoundTag cannot be applied to given types;
+            ListTag listTag = tag.getList("thisSideAnimations", 10);
+                                 ^
+  required: String
+--
+src/ported/java/qouteall/imm_ptl/core/portal/animation/PortalAnimation.java:86: error: method getList in class CompoundTag cannot be applied to given types;
+            ListTag listTag = tag.getList("otherSideAnimations", 10);
+                                 ^
+  required: String
+--
+src/ported/java/qouteall/imm_ptl/core/portal/animation/PortalAnimation.java:94: error: incompatible types: Optional<Long> cannot be converted to long
+            pauseTime = tag.getLong("pauseTime");
+                                   ^
+src/ported/java/qouteall/imm_ptl/core/portal/animation/PortalAnimation.java:101: error: incompatible types: Optional<Long> cannot be converted to long
+            timeOffset = tag.getLong("timeOffset");
+                                    ^
+src/ported/java/qouteall/imm_ptl/core/portal/animation/PortalAnimation.java:108: error: incompatible types: Optional<CompoundTag> cannot be converted to CompoundTag
+            thisSideReferenceState = UnilateralPortalState.fromTag(tag.getCompound("thisSideReferenceState"));
+                                                                                  ^
+src/ported/java/qouteall/imm_ptl/core/portal/animation/PortalAnimation.java:115: error: incompatible types: Optional<CompoundTag> cannot be converted to CompoundTag
+            otherSideReferenceState = UnilateralPortalState.fromTag(tag.getCompound("otherSideReferenceState"));
+                                                                                   ^
+src/ported/java/qouteall/imm_ptl/core/portal/animation/PortalAnimation.java:122: error: incompatible types: Optional<CompoundTag> cannot be converted to CompoundTag
+            pausedThisSideState = UnilateralPortalState.fromTag(tag.getCompound("pausedThisSideState"));
+                                                                               ^
+src/ported/java/qouteall/imm_ptl/core/portal/animation/PortalAnimation.java:129: error: incompatible types: Optional<CompoundTag> cannot be converted to CompoundTag
+            pausedOtherSideState = UnilateralPortalState.fromTag(tag.getCompound("pausedOtherSideState"));
+                                                                                ^
+src/ported/java/qouteall/imm_ptl/core/portal/PortalState.java:89: error: cannot find symbol
+        tag.putString("fromWorld", fromWorld.location().toString());
+                                            ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/PortalState.java:90: error: cannot find symbol
+        tag.putString("toWorld", toWorld.location().toString());
+                                        ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/PortalState.java:108: error: incompatible types: Optional<Double> cannot be converted to double
+        double scaling = tag.getDouble("scaling");
+                                      ^
+src/ported/java/qouteall/imm_ptl/core/portal/PortalState.java:109: error: incompatible types: Optional<Double> cannot be converted to double
+        double width = tag.getDouble("width");
+                                    ^
+src/ported/java/qouteall/imm_ptl/core/portal/PortalState.java:110: error: incompatible types: Optional<Double> cannot be converted to double
+        double height = tag.getDouble("height");
+                                     ^
+src/ported/java/qouteall/imm_ptl/core/portal/PortalState.java:111: error: incompatible types: Optional<Double> cannot be converted to double
+        double thickness = tag.getDouble("thickness");
+                                        ^
+src/ported/java/qouteall/imm_ptl/core/portal/PortalState.java:112: error: incompatible types: Optional<CompoundTag> cannot be converted to Tag
+        DQuaternion rotation = DQuaternion.fromTag(tag.getCompound("rotation"));
+                                                                  ^
+src/ported/java/qouteall/imm_ptl/core/portal/PortalState.java:113: error: incompatible types: Optional<CompoundTag> cannot be converted to Tag
+        DQuaternion orientation = DQuaternion.fromTag(tag.getCompound("orientation"));
+                                                                     ^
+src/ported/java/qouteall/imm_ptl/core/portal/PortalState.java:114: error: incompatible types: Optional<Boolean> cannot be converted to boolean
+        boolean isMirror = tag.getBoolean("isMirror");
+                                         ^
+src/ported/java/qouteall/imm_ptl/core/portal/animation/UnilateralPortalState.java:142: error: cannot find symbol
+        tag.putString("dimension", dimension.location().toString());
+                                            ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/animation/UnilateralPortalState.java:154: error: incompatible types: Optional<CompoundTag> cannot be converted to Tag
+        DQuaternion orientation = DQuaternion.fromTag(tag.getCompound("orientation"));
+                                                                     ^
+src/ported/java/qouteall/imm_ptl/core/portal/animation/UnilateralPortalState.java:155: error: incompatible types: Optional<Double> cannot be converted to double
+        double width = tag.getDouble("width");
+                                    ^
+src/ported/java/qouteall/imm_ptl/core/portal/animation/UnilateralPortalState.java:156: error: incompatible types: Optional<Double> cannot be converted to double
+        double height = tag.getDouble("height");
+                                     ^
+src/ported/java/qouteall/imm_ptl/core/portal/animation/UnilateralPortalState.java:157: error: incompatible types: Optional<Double> cannot be converted to double
+        double thickness = tag.getDouble("thickness");
+                                        ^
+src/ported/java/qouteall/imm_ptl/core/portal/animation/DefaultPortalAnimation.java:36: error: incompatible types: Optional<String> cannot be converted to String
+        String c = nbt.getString("curve");
+                                ^
+src/ported/java/qouteall/imm_ptl/core/portal/animation/DefaultPortalAnimation.java:38: error: incompatible types: Optional<Integer> cannot be converted to int
+        int durationTicks = nbt.getInt("durationTicks");
+                                      ^
+src/ported/java/qouteall/imm_ptl/core/portal/animation/DefaultPortalAnimation.java:39: error: incompatible types: Optional<Boolean> cannot be converted to boolean
+        boolean inverseScale = nbt.getBoolean("inverseScale");
+                                             ^
+src/ported/java/qouteall/imm_ptl/core/portal/animation/DefaultPortalAnimation.java:40: error: incompatible types: Optional<Long> cannot be converted to long
+        long disableUntil = nbt.getLong("disableUntil");
+                                       ^
+src/ported/java/qouteall/imm_ptl/core/portal/animation/PortalAnimationDriver.java:28: error: incompatible types: Optional<String> cannot be converted to String
+        String type = tag.getString("type");
+                                   ^
+src/ported/java/qouteall/imm_ptl/core/portal/animation/DeltaUnilateralPortalState.java:54: error: incompatible types: Optional<CompoundTag> cannot be converted to Tag
+            tag.contains("rotation") ? DQuaternion.fromTag(tag.getCompound("rotation")) : null,
+                                                                          ^
+src/ported/java/qouteall/imm_ptl/core/portal/animation/DeltaUnilateralPortalState.java:56: error: incompatible types: Optional<Double> cannot be converted to double
+                tag.getDouble("sizeScalingX"),
+                             ^
+src/ported/java/qouteall/imm_ptl/core/render/GlQueryObject.java:21: error: cannot find symbol
+        if (Minecraft.ON_OSX) {
+                     ^
+  symbol:   variable ON_OSX
+--
+src/ported/java/qouteall/imm_ptl/peripheral/CommandStickItem.java:78: error: method getList in class CompoundTag cannot be applied to given types;
+                tag.getList(
+                   ^
+  required: String
+--
+src/ported/java/qouteall/imm_ptl/peripheral/CommandStickItem.java:83: error: cannot find symbol
+                    .map(tag1 -> ((StringTag) tag1).getAsString())
+                                                   ^
+  symbol:   method getAsString()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/CommandStickItem.java:128: error: cannot find symbol
+            CommandSourceStack commandSource = player.createCommandSourceStack().withPermission(2);
+                                                     ^
+  symbol:   method createCommandSourceStack()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/CommandStickItem.java:130: error: cannot find symbol
+            MinecraftServer server = player.getServer();
+                                           ^
+  symbol:   method getServer()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/CommandStickItem.java:153: error: cannot find symbol
+            return player.hasPermissions(2) || player.isCreative();
+                         ^
+  symbol:   method hasPermissions(int)
+--
+src/ported/java/qouteall/imm_ptl/peripheral/CommandStickItem.java:157: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+src/ported/java/qouteall/imm_ptl/peripheral/CommandStickItem.java:162: error: method appendHoverText in class Item cannot be applied to given types;
+        super.appendHoverText(stack, tooltipContext, tooltip, tooltipFlag);
+             ^
+  required: ItemStack,TooltipContext,TooltipDisplay,Consumer<Component>,TooltipFlag
+--
+src/ported/java/qouteall/imm_ptl/peripheral/CommandStickItem.java:183: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+src/ported/java/qouteall/imm_ptl/peripheral/PeripheralModMain.java:35: error: cannot find symbol
+        new Block(FabricBlockSettings.of().noOcclusion().isRedstoneConductor((a, b, c) -> false));
+                  ^
+  symbol:   variable FabricBlockSettings
+--
+src/ported/java/qouteall/imm_ptl/peripheral/PeripheralModMain.java:71: error: cannot find symbol
+        DimensionAPI.suppressExperimentalWarningForNamespace("immersive_portals");
+        ^
+  symbol:   variable DimensionAPI
+--
+src/ported/java/qouteall/imm_ptl/peripheral/PortalHelperItem.java:28: error: cannot find symbol
+                    context.getPlayer().sendSystemMessage(
+                                       ^
+  symbol:   method sendSystemMessage(MutableComponent)
+--
+src/ported/java/qouteall/imm_ptl/peripheral/PortalHelperItem.java:42: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+src/ported/java/qouteall/imm_ptl/peripheral/PortalHelperItem.java:47: error: method appendHoverText in class Item cannot be applied to given types;
+        super.appendHoverText(itemStack, tooltipContext, list, tooltipFlag);
+             ^
+  required: ItemStack,TooltipContext,TooltipDisplay,Consumer<Component>,TooltipFlag
+--
+src/ported/java/qouteall/imm_ptl/peripheral/platform_specific/PeripheralModEntryClient.java:10: error: package BlockRenderLayerMap does not exist
+        BlockRenderLayerMap.INSTANCE.putBlock(
+                           ^
+src/ported/java/qouteall/imm_ptl/peripheral/platform_specific/PeripheralModEntryClient.java:12: error: cannot find symbol
+            RenderType.cutout()
+                      ^
+  symbol:   method cutout()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:60: error: incompatible types: Optional<Integer> cannot be converted to int
+            Direction.Axis.values()[tag.getInt("axis")]
+                                              ^
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:59: error: method getList in class CompoundTag cannot be applied to given types;
+            readArea(tag.getList("poses", 3)),
+                        ^
+  required: String
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:72: error: incompatible types: Optional<Integer> cannot be converted to int
+                list.getInt(i * 3 + 0),
+                           ^
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:133: error: cannot find symbol
+                blockPos.offset(directions[0].getNormal()),
+                                             ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:134: error: cannot find symbol
+                blockPos.offset(directions[1].getNormal()),
+                                             ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:135: error: cannot find symbol
+                blockPos.offset(directions[2].getNormal()),
+                                             ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:136: error: cannot find symbol
+                blockPos.offset(directions[3].getNormal())
+                                             ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:140: error: incompatible types: inference variable T has incompatible bounds
+        ).collect(Collectors.toSet());
+                 ^
+    equality constraints: BlockPos
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:143: error: cannot find symbol
+            new BlockPos(directions[0].getNormal()).offset(directions[1].getNormal()),
+                                      ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:143: error: cannot find symbol
+            new BlockPos(directions[0].getNormal()).offset(directions[1].getNormal()),
+                                                                        ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:144: error: cannot find symbol
+            new BlockPos(directions[1].getNormal()).offset(directions[2].getNormal()),
+                                      ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:144: error: cannot find symbol
+            new BlockPos(directions[1].getNormal()).offset(directions[2].getNormal()),
+                                                                        ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:145: error: cannot find symbol
+            new BlockPos(directions[2].getNormal()).offset(directions[3].getNormal()),
+                                      ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:145: error: cannot find symbol
+            new BlockPos(directions[2].getNormal()).offset(directions[3].getNormal()),
+                                                                        ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:146: error: cannot find symbol
+            new BlockPos(directions[3].getNormal()).offset(directions[0].getNormal())
+                                      ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:146: error: cannot find symbol
+            new BlockPos(directions[3].getNormal()).offset(directions[0].getNormal())
+                                                                        ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:374: error: cannot find symbol
+        portal.setAxisW(Vec3.atLowerCornerOf(wDirection.getNormal()));
+                                                       ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:375: error: cannot find symbol
+        portal.setAxisH(Vec3.atLowerCornerOf(hDirection.getNormal()));
+                                                       ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java:381: error: cannot find symbol
+                .getNormal()
+                ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/custom_portal_gen/PortalGenInfo.java:74: error: no suitable method found for create(ServerLevel)
+        T portal = entityType.create(fromWorld);
+                             ^
+    method EntityType.create(ServerLevel,Consumer<T>,BlockPos,EntitySpawnReason,boolean,boolean) is not applicable
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BreakablePortalEntity.java:73: error: incompatible types: Optional<CompoundTag> cannot be converted to CompoundTag
+            blockPortalShape = new BlockPortalShape(compoundTag.getCompound("netherPortalShape"));
+                                                                           ^
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BreakablePortalEntity.java:82: error: incompatible types: Optional<Boolean> cannot be converted to boolean
+        unbreakable = compoundTag.getBoolean("unbreakable");
+                                            ^
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BreakablePortalEntity.java:87: error: incompatible types: Optional<CompoundTag> cannot be converted to CompoundTag
+                compoundTag.getCompound("overlayBlockState")
+                                       ^
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BreakablePortalEntity.java:93: error: incompatible types: Optional<Double> cannot be converted to double
+                double overlayOpacity = compoundTag.getDouble("overlayOpacity");
+                                                             ^
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BreakablePortalEntity.java:97: error: incompatible types: Optional<Double> cannot be converted to double
+                double overlayOffset = compoundTag.getDouble("overlayOffset");
+                                                            ^
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BreakablePortalEntity.java:148: error: cannot find symbol
+        ServerLevel world = getServer().getLevel(getDestDim());
+                            ^
+  symbol:   method getServer()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BreakablePortalEntity.java:246: error: cannot find symbol
+            ServerTaskList.of(getServer()).addTask(MyTaskList.withRetryNumberLimit(
+                              ^
+  symbol:   method getServer()
+--
+src/ported/java/qouteall/q_misc_util/my_util/IntBox.java:57: error: cannot find symbol
+                ).getNormal(),
+                 ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/q_misc_util/my_util/IntBox.java:67: error: cannot find symbol
+                h.offset(Helper.scale(direction.getNormal(), n))
+                                               ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/q_misc_util/my_util/IntBox.java:72: error: cannot find symbol
+                l.offset(Helper.scale(direction.getNormal(), n)),
+                                               ^
+  symbol:   method getNormal()
+--
+src/ported/java/qouteall/q_misc_util/my_util/IntBox.java:506: error: incompatible types: Optional<Integer> cannot be converted to int
+                tag.getInt("lX"),
+                          ^
+src/ported/java/qouteall/q_misc_util/my_util/IntBox.java:511: error: incompatible types: Optional<Integer> cannot be converted to int
+                tag.getInt("hX"),
+                          ^
+src/ported/java/qouteall/imm_ptl/core/portal/custom_portal_gen/CustomPortalGeneration.java:193: error: cannot find symbol
+            return "Destination dimension %s not loaded".formatted(dimId.location());
+                                                                        ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/custom_portal_gen/CustomPortalGeneration.java:203: error: invalid method reference
+                .formatted(srcDimIds.stream().map(ResourceKey::location).collect(Collectors.toList()));
+                                                  ^
+  cannot find symbol
+--
+src/ported/java/qouteall/imm_ptl/core/portal/custom_portal_gen/CustomPortalGeneration.java:261: error: cannot find symbol
+            Helper.err("Missing dimension " + destDimension.location());
+                                                           ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/custom_portal_gen/CustomPortalGeneration.java:265: error: cannot find symbol
+        world.getProfiler().push("custom_portal_gen_perform");
+             ^
+  symbol:   method getProfiler()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/custom_portal_gen/CustomPortalGeneration.java:267: error: cannot find symbol
+        world.getProfiler().pop();
+             ^
+  symbol:   method getProfiler()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/FastBlockAccess.java:40: error: cannot find symbol
+        int lowerCY = world.getMinSection();
+                           ^
+  symbol:   method getMinSection()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/FastBlockAccess.java:43: error: cannot find symbol
+        int upperCY = world.getMaxSection();
+                           ^
+  symbol:   method getMaxSection()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/FastBlockAccess.java:63: error: cannot find symbol
+        int minSectionY = world.getMinSection();
+                               ^
+  symbol:   method getMinSection()
+--
+src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/FastBlockAccess.java:64: error: cannot find symbol
+        int maxSectionYExclusive = world.getMaxSection();
+                                        ^
+  symbol:   method getMaxSection()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/portal_generation/IntrinsicPortalGeneration.java:134: error: method createPortalBlocks in class PortalShape cannot be applied to given types;
+        areaHelper.createPortalBlocks();
+                  ^
+  required: LevelAccessor
+--
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java:27: error: DimEntryWidget is not abstract and does not override abstract method renderContent(GuiGraphics,int,int,boolean,float) in Entry
+public class DimEntryWidget extends ContainerObjectSelectionList.Entry<DimEntryWidget> {
+       ^
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java:82: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java:104: error: cannot find symbol
+            client.font, dimension.location().toString(),
+                                  ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java:110: error: cannot find symbol
+            guiGraphics.pose().pushPose();
+                              ^
+  symbol:   method pushPose()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java:111: error: incompatible types: int cannot be converted to Matrix3x2f
+            guiGraphics.pose().translate(x, y, 0);
+                                               ^
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java:116: error: cannot find symbol
+                guiGraphics.pose().rotateAround(
+                                  ^
+  symbol:   method rotateAround(Quaternionf,float,float,int)
+--
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java:128: error: cannot find symbol
+            guiGraphics.pose().popPose();
+                              ^
+  symbol:   method popPose()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java:144: error: cannot find symbol
+                guiGraphics.pose().pushPose();
+                                  ^
+  symbol:   method pushPose()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java:145: error: incompatible types: int cannot be converted to Matrix3x2f
+                guiGraphics.pose().translate(x + rowWidth - 13, y, 0);
+                                                                   ^
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java:146: error: incompatible types: float cannot be converted to Matrix3x2f
+                guiGraphics.pose().scale(1.5f, 1.5f, 1.5f);
+                                                     ^
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java:152: error: cannot find symbol
+                guiGraphics.pose().popPose();
+                                  ^
+  symbol:   method popPose()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java:156: error: cannot find symbol
+                guiGraphics.pose().pushPose();
+                                  ^
+  symbol:   method pushPose()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java:157: error: incompatible types: int cannot be converted to Matrix3x2f
+                guiGraphics.pose().translate(x + rowWidth - 13, y + widgetHeight - 14.5f, 0);
+                                                                                          ^
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java:158: error: incompatible types: float cannot be converted to Matrix3x2f
+                guiGraphics.pose().scale(1.5f, 1.5f, 1.5f);
+                                                     ^
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java:164: error: cannot find symbol
+                guiGraphics.pose().popPose();
+                                  ^
+  symbol:   method popPose()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java:188: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java:191: error: method mouseClicked in class Entry<E> cannot be applied to given types;
+        super.mouseClicked(mouseX, mouseY, button);
+             ^
+  required: MouseButtonEvent,boolean
+--
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimListWidget.java:44: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimListWidget.java:66: error: method mouseDragged in class AbstractContainerWidget cannot be applied to given types;
+        return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY);
+                    ^
+  required: MouseButtonEvent,double,double
+--
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimListWidget.java:80: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimStackManagement.java:48: error: package DimensionAPI does not exist
+        DimensionAPI.SERVER_DIMENSIONS_LOAD_EVENT.register(server -> {
+                    ^
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimStackManagement.java:122: error: cannot find symbol
+                world.dimension().location(),
+                                 ^
+  symbol:   method location()
+--
+src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimStackManagement.java:146: error: cannot find symbol
+                    for (int y = chunk.getMinBuildHeight(); y < chunk.getMaxBuildHeight(); y++) {
+                                      ^
+
+## port log tail
+  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/ported/java/qouteall/imm_ptl/core/render/MyRenderHelper.java:354: error: package GlStateManager does not exist
+                  GlStateManager.SourceFactor.ZERO,
+                                ^
+  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/ported/java/qouteall/imm_ptl/core/render/MyRenderHelper.java:355: error: package GlStateManager does not exist
+                  GlStateManager.DestFactor.ONE
+                                ^
+  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/ported/java/qouteall/imm_ptl/core/render/ShaderCodeTransformation.java:23: error: package Program does not exist
+          if (type == Program.Type.FRAGMENT) {
+                             ^
+  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/ported/java/qouteall/imm_ptl/core/render/ShaderCodeTransformation.java:26: error: package Program does not exist
+          else if (type == Program.Type.VERTEX) {
+                                  ^
+  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/ported/java/qouteall/imm_ptl/core/mixin/client/render/shader/MixinProgram.java:66: error: package Program does not exist
+          Program.Type type = ip_programType.get();
+                 ^
+  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/ported/java/qouteall/q_misc_util/dimension/DimensionIntId.java:33: error: package DimensionAPI does not exist
+          DimensionAPI.SERVER_DIMENSION_DYNAMIC_UPDATE_EVENT.addPhaseOrdering(
+                      ^
+  /home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/src/ported/java/qouteall/q_misc_util/dimension/DimensionIntId.java:38: error: package DimensionAPI does not exist
+          DimensionAPI.SERVER_DIMENSION_DYNAMIC_UPDATE_EVENT.register(
+                      ^
+  1,089 errors
+  3 warnings
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 13s
+1 actionable task: 1 executed
 
 ## error message histogram
+   1576 cannot find symbol
+     48 method does not override or implement a method from a supertype
+     46 incompatible types: Optional<Double> cannot be converted to double
+     44 incompatible types: Optional<Integer> cannot be converted to int
+     38 incompatible types: Optional<Boolean> cannot be converted to boolean
+     36 no suitable method found for create(ServerLevel)
+     32 incompatible types: Optional<CompoundTag> cannot be converted to CompoundTag
+     26 package Program does not exist
+     24 method getList in class CompoundTag cannot be applied to given types;
+     22 package qouteall.dimlib.api does not exist
+     20 no suitable method found for getNearest(double,double,double)
+     20 incompatible types: Optional<Long> cannot be converted to long
+     18 package DimensionAPI does not exist
+     18 no suitable method found for create(Level)
+     16 incompatible types: Optional<String> cannot be converted to String
+     12 bad operand types for binary operator '/'
+      8 package GlStateManager does not exist
+      8 incompatible types: Optional<CompoundTag> cannot be converted to Tag
+      8 incompatible types: CompoundTag cannot be converted to ValueOutput
+      6 no suitable method found for startRiding(Entity,boolean)
+      6 method appendHoverText in class Item cannot be applied to given types;
+      6 invalid method reference
+      6 incompatible types: int cannot be converted to Matrix3x2f
+      4 wrong number of type arguments; required 2
+      4 package net.fabricmc.fabric.api.object.builder.v1.block does not exist
+      4 method build in class FabricEntityTypeBuilder<T> cannot be applied to given types;
+      4 incompatible types: inference variable T has incompatible bounds
+      4 incompatible types: float cannot be converted to Matrix3x2f
+      4 incompatible types: boolean cannot be converted to int
+      4 incompatible types: CompoundTag cannot be converted to ValueInput
+      4 incompatible types: ClientboundPlayerPositionPacket cannot be converted to IEPlayerPositionLookS2CPacket
+      4 ClickEvent is abstract; cannot be instantiated
+      2 storageSource has protected access in MinecraftServer
+      2 package qouteall.dimlib does not exist
+      2 package net.fabricmc.fabric.api.blockrenderlayer.v1 does not exist
+      2 package DimensionTemplate does not exist
+      2 package BlockRenderLayerMap does not exist
+      2 no suitable method found for setLastHurtByPlayer(<null>)
+      2 no suitable method found for putBulkData(Pose,BakedQuad,float[],float,float,float,float,int[],int,boolean)
+      2 no suitable method found for create(ClientLevel)
 
 ## most affected files
+    126 src/ported/java/qouteall/imm_ptl/core/render/MyRenderHelper.java
+     76 src/ported/java/qouteall/imm_ptl/core/portal/Portal.java
+     72 src/ported/java/qouteall/imm_ptl/core/compat/iris_compatibility/IrisPortalRenderer.java
+     70 src/ported/java/qouteall/imm_ptl/core/commands/PortalCommand.java
+     66 src/ported/java/qouteall/imm_ptl/peripheral/alternate_dimension/AlternateDimensions.java
+     50 src/ported/java/qouteall/imm_ptl/core/McHelper.java
+     46 src/ported/java/qouteall/imm_ptl/core/teleportation/ServerTeleportationManager.java
+     46 src/ported/java/qouteall/imm_ptl/core/ClientWorldLoader.java
+     42 src/ported/java/qouteall/imm_ptl/core/commands/PortalDebugCommands.java
+     40 src/ported/java/qouteall/imm_ptl/core/render/renderer/RendererUsingStencil.java
+     40 src/ported/java/qouteall/imm_ptl/core/render/MyGameRenderer.java
+     38 src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/BlockPortalShape.java
+     38 src/ported/java/qouteall/imm_ptl/core/compat/iris_compatibility/ExperimentalIrisPortalRenderer.java
+     36 src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimEntryWidget.java
+     36 src/ported/java/qouteall/imm_ptl/core/render/ViewAreaRenderer.java
+     32 src/ported/java/qouteall/imm_ptl/core/portal/global_portals/GlobalPortalStorage.java
+     32 src/ported/java/qouteall/imm_ptl/core/mixin/client/sync/MixinClientPacketListener.java
+     32 src/ported/java/qouteall/imm_ptl/core/mixin/client/render/MixinLevelRenderer.java
+     26 src/ported/java/qouteall/imm_ptl/core/compat/iris_compatibility/IrisCompatibilityPortalRenderer.java
+     24 src/ported/java/qouteall/q_misc_util/Helper.java
+     24 src/ported/java/qouteall/imm_ptl/peripheral/dim_stack/DimStackManagement.java
+     24 src/ported/java/qouteall/imm_ptl/core/portal/PortalExtension.java
+     24 src/ported/java/qouteall/imm_ptl/core/mixin/common/position_sync/MixinServerGamePacketListenerImpl.java
+     22 src/ported/java/qouteall/imm_ptl/core/teleportation/ClientTeleportationManager.java
+     20 src/ported/java/qouteall/imm_ptl/peripheral/wand/PortalWandItem.java
+     20 src/ported/java/qouteall/imm_ptl/peripheral/CommandStickItem.java
+     20 src/ported/java/qouteall/imm_ptl/core/render/renderer/RendererUsingFrameBuffer.java
+     20 src/ported/java/qouteall/imm_ptl/core/portal/animation/PortalAnimation.java
+     20 src/ported/java/qouteall/imm_ptl/core/mc_utils/MyNbtTextFormatter.java
+     20 src/ported/java/qouteall/imm_ptl/core/compat/iris_compatibility/IPIrisHelper.java
+     18 src/ported/java/qouteall/imm_ptl/peripheral/PeripheralModMain.java
+     18 src/ported/java/qouteall/imm_ptl/core/portal/PortalState.java
+     18 src/ported/java/qouteall/imm_ptl/core/CHelper.java
+     16 src/ported/java/qouteall/imm_ptl/core/render/SecondaryFrameBuffer.java
+     16 src/ported/java/qouteall/imm_ptl/core/render/ImmPtlViewArea.java
+     16 src/ported/java/qouteall/imm_ptl/core/render/FrontClipping.java
+     16 src/ported/java/qouteall/imm_ptl/core/portal/nether_portal/FastBlockPortalShape.java
+     16 src/ported/java/qouteall/imm_ptl/core/portal/BreakableMirror.java
+     16 src/ported/java/qouteall/imm_ptl/core/chunk_loading/ImmPtlChunkTracking.java
+     16 src/ported/java/qouteall/imm_ptl/core/chunk_loading/ImmPtlChunkTickets.java
