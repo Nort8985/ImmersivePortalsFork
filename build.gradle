@@ -29,6 +29,13 @@ dependencies {
     modCompileOnly "com.terraformersmc:modmenu:${modmenu_version}"
 }
 
+// The upstream Immersive Portals tree lives in src/ported/java and is compiled
+// only when -PportFull is passed.  That keeps the shipped jar buildable while the
+// migration is in progress.
+if (project.hasProperty('portFull')) {
+    sourceSets.main.java.srcDir 'src/ported/java'
+}
+
 loom {
     accessWidenerPath = file('src/main/resources/imm_ptl_compact.accesswidener')
     runConfigs.configureEach {
