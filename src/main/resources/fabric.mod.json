@@ -4,14 +4,24 @@
   "version": "${version}",
   "name": "Immersive Portals - Sodium/Iris/DH Compact Fork",
   "description": "See-through portals and seamless cross-dimension travel, ported to Minecraft 1.21.11 with optional Sodium, Iris and Distant Horizons support.",
-  "authors": ["Nort8985", "qouteall and Immersive Portals contributors"],
+  "authors": [
+    "Nort8985",
+    "qouteall and Immersive Portals contributors"
+  ],
   "contact": {},
   "license": "Apache-2.0",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.nort8985.imm_ptl_port.ImmersivePortalsCompact"]
+    "main": [
+      "com.nort8985.imm_ptl_port.ImmersivePortalsCompact"
+    ],
+    "client": [
+      "com.nort8985.imm_ptl_port.client.ImmersivePortalsClient"
+    ]
   },
-  "mixins": ["imm_ptl_compact.mixins.json"],
+  "mixins": [
+    "imm_ptl_compact.mixins.json"
+  ],
   "accessWidener": "imm_ptl_compact.accesswidener",
   "depends": {
     "fabricloader": ">=${loader_version}",

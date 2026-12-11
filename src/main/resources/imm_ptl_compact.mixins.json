@@ -5,5 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [],
   "client": [],
-  "injectors": { "defaultRequire": 1 }
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "plugin": "com.nort8985.imm_ptl_port.mixin.ModMixinGate"
 }
