@@ -26,6 +26,7 @@ dependencies {
     modCompileOnly "maven.modrinth:iris:${iris_version}"
     modCompileOnly "maven.modrinth:distanthorizons:${distanthorizons_version}"
     modCompileOnly "com.terraformersmc:modmenu:${modmenu_version}"
+    modCompileOnly "maven.modrinth:cloth-config:${cloth_config_version}"
 }
 
 // The upstream Immersive Portals tree lives in src/ported/java and is compiled

@@ -93,8 +93,11 @@ jobs:
             echo "ported tree compile exit: $PEXIT"
             echo "javac error lines: $(grep -cE '\.java:[0-9]+: error:' /tmp/port.log)"
             echo
-            echo "## first 300 errors"
-            grep -E '\.java:[0-9]+: error:' /tmp/port.log | sed 's|/home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/||' | head -300
+            echo "## first 400 errors with context"
+            grep -E -A3 '\.java:[0-9]+: error:' /tmp/port.log | sed 's|/home/runner/work/ImmersivePortalsFork/ImmersivePortalsFork/||' | head -1400
+            echo
+            echo "## port log tail"
+            tail -n 30 /tmp/port.log
             echo
             echo "## error message histogram"
             grep -E '\.java:[0-9]+: error:' /tmp/port.log | sed -E 's/^.*error: //' | sort | uniq -c | sort -rn | head -40

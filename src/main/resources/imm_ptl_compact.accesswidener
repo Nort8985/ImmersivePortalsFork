@@ -1,9 +1,9 @@
 accessWidener	v2	named
 
-# --- members that Immersive Portals reaches into (mirrors upstream accesswidener) ---
-accessible	field	net/minecraft/server/level/ServerPlayer	server
-accessible	field	net/minecraft/client/Minecraft	cameraEntity
-accessible	field	net/minecraft/world/level/Level	isClientSide
-accessible	field	net/minecraft/client/multiplayer/ClientChunkCache	level
+# --- members Immersive Portals reaches into (mirrors the upstream accesswidener) ---
+accessible	field	net/minecraft/server/level/ServerPlayer	server	Lnet/minecraft/server/MinecraftServer;
+accessible	field	net/minecraft/client/Minecraft	cameraEntity	Lnet/minecraft/world/entity/Entity;
+accessible	field	net/minecraft/world/level/Level	isClientSide	Z
+accessible	field	net/minecraft/client/multiplayer/ClientChunkCache	level	Lnet/minecraft/client/multiplayer/ClientLevel;
 accessible	class	net/minecraft/server/level/ChunkMap$TrackedEntity
 accessible	method	net/minecraft/world/level/Level	isClientSide	()Z
