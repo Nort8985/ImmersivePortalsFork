@@ -1,0 +1,36 @@
+name: discover
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/discover.yml"]
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fabric maven metadata
+        run: |
+          set -e
+          echo "### loom versions (tail)"
+          curl -s https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml | grep -o '<version>[^<]*</version>' | tail -25
+          echo "### fabric-loader versions (tail)"
+          curl -s https://maven.fabricmc.net/net/fabricmc/fabric-loader/maven-metadata.xml | grep -o '<version>[^<]*</version>' | tail -12
+          echo "### yarn builds for 1.21.11"
+          curl -s https://maven.fabricmc.net/net/fabricmc/yarn/maven-metadata.xml | grep -o '<version>1\.21\.11[^<]*</version>' | tail -8
+          echo "### fabric-api versions for 1.21.11"
+          curl -s https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml | grep -o '<version>[^<]*1\.21\.11[^<]*</version>' | tail -12
+          echo "### parchment 1.21.11"
+          curl -s https://maven.parchmentmc.org/org/parchmentmc/data/parchment-1.21.11/maven-metadata.xml | tail -15 || echo "no parchment root"
+          echo "### modmenu / cloth for 1.21.11 (terraformers + shedaniel)"
+          curl -s https://maven.terraformersmc.com/releases/com/terraformersmc/modmenu/maven-metadata.xml | grep -o '<version>[^<]*</version>' | tail -15
+          curl -s https://maven.shedaniel.me/me/shedaniel/cloth/cloth-config-fabric/maven-metadata.xml | grep -o '<version>[^<]*</version>' | tail -15
+      - name: Modrinth versions for 1.21.11
+        run: |
+          set -e
+          for slug in sodium iris distanthorizons distanthorizonsapi modmenu; do
+            echo "=== $slug"
+            curl -s -H 'User-Agent: port-discovery/1.0' "https://api.modrinth.com/v2/project/$slug/version?game_versions=%5B%221.21.11%22%5D" \
+              | python3 -c "import sys,json;
+d=json.load(sys.stdin)
+for v in d[:8]: print(v['version_number'], '|', v['loaders'], '|', v['game_versions'], '| id', v['id'])" || echo "failed $slug"
+          done
